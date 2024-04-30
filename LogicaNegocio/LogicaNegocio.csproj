@@ -43,7 +43,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="ClsFormsLn.cs" />
     <Compile Include="ClsUsuariosLn.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
