@@ -22,6 +22,7 @@ namespace Viwe
         public frmDashBoardMesero()
         {
             InitializeComponent();
+
         }
     }
 }
