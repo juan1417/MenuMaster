@@ -67,7 +67,7 @@ create table HistorialCompras(
 
 
 insert into Usuarios values(0, 'ADMIN', 'admin', '1234', 'a@gmail.com', 'admin');
-insert into Usuarios values(1, 'Pepé', 'C-01', 'pepe1234', '','');
+insert into Usuarios values(1, 'Pepé', 'C-01', 'pepe1234', 'pepe@gmail.com','chef');
 
 select * from Usuarios
 
