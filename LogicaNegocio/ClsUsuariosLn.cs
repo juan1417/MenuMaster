@@ -27,6 +27,18 @@ namespace LogicaNegocio
             Ejecutar(ref objUsuario);
         }
 
+        public void ValidarUsuario(ref ClsUsuario objUsuario)
+        {
+            ObjDataBase = new ClsDataBase(){
+                TableName = "Usuario",
+                SPName = "[dbo].[SP_ValidarUsuario]",
+                Scaler = false,
+            };
+            ObjDataBase.DataTable.Rows.Add(@"@UserU", "15", objUsuario.User);
+            ObjDataBase.DataTable.Rows.Add(@"@Pass", "15", objUsuario.Password);
+            Ejecutar(ref objUsuario);
+        }
+
 
         private void Ejecutar(ref ClsUsuario objUsuario)
         {

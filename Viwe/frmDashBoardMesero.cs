@@ -1,0 +1,27 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace Viwe
+{
+    public partial class frmDashBoardMesero : Form
+    {
+        private Color Background = Color.FromArgb(217, 217, 217);
+        private Color PanelColor = Color.FromArgb(242, 242, 242);
+        private Color ButonColor = Color.FromArgb(255, 215, 0);
+        private Color ForeButon = Color.FromArgb(0, 128, 0);
+        private Color SeccionColor = Color.FromArgb(255, 99, 71);
+        private Color ForeSeccion = Color.FromArgb(61, 61, 61);
+
+        public frmDashBoardMesero()
+        {
+            InitializeComponent();
+        }
+    }
+}
