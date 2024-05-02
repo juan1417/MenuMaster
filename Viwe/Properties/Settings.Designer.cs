@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace Viwes.Properties
+namespace Viwe.Properties
 {
 
 

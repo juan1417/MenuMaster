@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace Viwes.Properties {
+namespace Viwe.Properties {
     using System;
     
     
@@ -39,7 +39,7 @@ namespace Viwes.Properties {
         internal static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("Viwes.Properties.Resources", typeof(Resources).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("Viwe.Properties.Resources", typeof(Resources).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;
@@ -73,9 +73,9 @@ namespace Viwes.Properties {
         /// <summary>
         ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap leave_1 {
+        internal static System.Drawing.Bitmap leave {
             get {
-                object obj = ResourceManager.GetObject("leave_1", resourceCulture);
+                object obj = ResourceManager.GetObject("leave", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

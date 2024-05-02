@@ -37,7 +37,6 @@ create table Usuarios(
 	Pass varchar(18) not null,
 	Email varchar(100) unique  not null,
 	TipoU varchar(20) not null,
-	Nit varchar(35)
 
 );  
 create table Facturas(
@@ -67,8 +66,8 @@ create table HistorialCompras(
 
 
 
-insert into Usuarios values(0, 'ADMIN', 'admin', '1234', 'a@gmail.com', 'admin', null);
-
+insert into Usuarios values(0, 'ADMIN', 'admin', '1234', 'a@gmail.com', 'admin');
+insert into Usuarios values(1, 'Pepé', 'C-01', 'pepe1234', '','');
 
 select * from Usuarios
 
@@ -81,7 +80,7 @@ end
 
 
 go 
-create procedure SP_CrearUsuario
+alter procedure SP_CrearUsuario
 (
 	@Nombre varchar(100),
 	@UserU varchar(23),
@@ -92,4 +91,16 @@ create procedure SP_CrearUsuario
 )as
 begin
 	insert into Usuarios(NombreU, UserU, pass, Email, TipoU, Nit) Values(@Nombre, @UserU, @pass, @Email, @TipoU, @Nit)
+	select SCOPE_IDENTITY()
 end 
+
+go 
+create procedure SP_ValidarUsuario
+(
+@UserU varchar(23),
+@Pass varchar(18)
+)
+as
+begin
+	select * from Usuarios where @UserU = UserU and @Pass = Pass
+end
