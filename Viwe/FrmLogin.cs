@@ -59,29 +59,40 @@ namespace Viwe
                 Password = txtPass.Texts.ToString(),
             };
             userLn.ValidarUsuario(ref user);
-
+            frmDashBoardChef frmChef = null;
+            frmDashBoardMesero frmMesero = null;
+            frmDashBordAdmin frmAdmin = null;
             if (user.MensajeError == null)
             {
-                if(user.DtResultado.Rows.Count > 0)
+                if (user.DtResultado.Rows.Count > 0)
                 {
                     switch (user.TipoUsuario)
                     {
                         case "admin":
-
+                            frmAdmin = new frmDashBordAdmin();
+                            frmAdmin.Show();
+                            this.Hide();
                             break;
                         case "mesero":
-
+                            frmMesero = new frmDashBoardMesero();
+                            frmMesero.Show();
+                            this.Hide();
                             break;
                         case "chef":
-
+                            frmChef = new frmDashBoardChef();
+                            frmChef.Show();
+                            this.Hide();
                             break;
                         default:
-
+                            MessageBox.Show("Usuario invalido");
                             break;
+
                     }
                 }
             }
+            else{ 
+                MessageBox.Show("usuario invalido");
+            }
         }
-      
     }
 }

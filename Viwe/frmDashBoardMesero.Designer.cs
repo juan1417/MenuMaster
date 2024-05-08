@@ -29,22 +29,23 @@
         private void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
-            this.panel2 = new System.Windows.Forms.Panel();
+            this.btnCloseSeccion = new Viwe.controles.MNButton();
+            this.btnFactura = new Viwe.controles.MNButton();
+            this.btnMesas = new Viwe.controles.MNButton();
+            this.btnMenu = new Viwe.controles.MNButton();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.mnButton1 = new Viwe.controles.MNButton();
-            this.mnButton2 = new Viwe.controles.MNButton();
-            this.mnButton3 = new Viwe.controles.MNButton();
-            this.mnButton4 = new Viwe.controles.MNButton();
+            this.panel2 = new System.Windows.Forms.Panel();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
             // 
-            this.panel1.Controls.Add(this.mnButton3);
-            this.panel1.Controls.Add(this.mnButton4);
-            this.panel1.Controls.Add(this.mnButton2);
-            this.panel1.Controls.Add(this.mnButton1);
+            this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.panel1.Controls.Add(this.btnCloseSeccion);
+            this.panel1.Controls.Add(this.btnFactura);
+            this.panel1.Controls.Add(this.btnMesas);
+            this.panel1.Controls.Add(this.btnMenu);
             this.panel1.Controls.Add(this.pictureBox1);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel1.Location = new System.Drawing.Point(0, 0);
@@ -52,13 +53,73 @@
             this.panel1.Size = new System.Drawing.Size(200, 450);
             this.panel1.TabIndex = 0;
             // 
-            // panel2
+            // btnCloseSeccion
             // 
-            this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel2.Location = new System.Drawing.Point(200, 0);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(600, 450);
-            this.panel2.TabIndex = 1;
+            this.btnCloseSeccion.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(99)))), ((int)(((byte)(71)))));
+            this.btnCloseSeccion.BorderColor = System.Drawing.Color.White;
+            this.btnCloseSeccion.BorderRadius = 0;
+            this.btnCloseSeccion.BorderSize = 0;
+            this.btnCloseSeccion.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.btnCloseSeccion.FlatAppearance.BorderSize = 0;
+            this.btnCloseSeccion.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCloseSeccion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(61)))), ((int)(((byte)(61)))));
+            this.btnCloseSeccion.Image = global::Viwe.Properties.Resources.leave;
+            this.btnCloseSeccion.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnCloseSeccion.Location = new System.Drawing.Point(0, 403);
+            this.btnCloseSeccion.Name = "btnCloseSeccion";
+            this.btnCloseSeccion.Size = new System.Drawing.Size(200, 47);
+            this.btnCloseSeccion.TabIndex = 1;
+            this.btnCloseSeccion.Text = "cerrar Seccion";
+            this.btnCloseSeccion.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnCloseSeccion.UseVisualStyleBackColor = false;
+            // 
+            // btnFactura
+            // 
+            this.btnFactura.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(215)))), ((int)(((byte)(0)))));
+            this.btnFactura.BorderColor = System.Drawing.Color.White;
+            this.btnFactura.BorderRadius = 20;
+            this.btnFactura.BorderSize = 0;
+            this.btnFactura.FlatAppearance.BorderSize = 0;
+            this.btnFactura.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnFactura.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
+            this.btnFactura.Location = new System.Drawing.Point(27, 275);
+            this.btnFactura.Name = "btnFactura";
+            this.btnFactura.Size = new System.Drawing.Size(150, 40);
+            this.btnFactura.TabIndex = 1;
+            this.btnFactura.Text = "Factura";
+            this.btnFactura.UseVisualStyleBackColor = false;
+            // 
+            // btnMesas
+            // 
+            this.btnMesas.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(215)))), ((int)(((byte)(0)))));
+            this.btnMesas.BorderColor = System.Drawing.Color.White;
+            this.btnMesas.BorderRadius = 20;
+            this.btnMesas.BorderSize = 0;
+            this.btnMesas.FlatAppearance.BorderSize = 0;
+            this.btnMesas.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMesas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
+            this.btnMesas.Location = new System.Drawing.Point(27, 220);
+            this.btnMesas.Name = "btnMesas";
+            this.btnMesas.Size = new System.Drawing.Size(150, 40);
+            this.btnMesas.TabIndex = 1;
+            this.btnMesas.Text = "Mesas";
+            this.btnMesas.UseVisualStyleBackColor = false;
+            // 
+            // btnMenu
+            // 
+            this.btnMenu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(215)))), ((int)(((byte)(0)))));
+            this.btnMenu.BorderColor = System.Drawing.Color.White;
+            this.btnMenu.BorderRadius = 20;
+            this.btnMenu.BorderSize = 0;
+            this.btnMenu.FlatAppearance.BorderSize = 0;
+            this.btnMenu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMenu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
+            this.btnMenu.Location = new System.Drawing.Point(27, 165);
+            this.btnMenu.Name = "btnMenu";
+            this.btnMenu.Size = new System.Drawing.Size(150, 40);
+            this.btnMenu.TabIndex = 1;
+            this.btnMenu.Text = "Menu";
+            this.btnMenu.UseVisualStyleBackColor = false;
             // 
             // pictureBox1
             // 
@@ -71,78 +132,19 @@
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
             // 
-            // mnButton1
+            // panel2
             // 
-            this.mnButton1.BackColor = System.Drawing.Color.MediumSlateBlue;
-            this.mnButton1.BorderColor = System.Drawing.Color.White;
-            this.mnButton1.BorderRadius = 20;
-            this.mnButton1.BorderSize = 0;
-            this.mnButton1.FlatAppearance.BorderSize = 0;
-            this.mnButton1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.mnButton1.ForeColor = System.Drawing.Color.DarkSlateBlue;
-            this.mnButton1.Location = new System.Drawing.Point(27, 165);
-            this.mnButton1.Name = "mnButton1";
-            this.mnButton1.Size = new System.Drawing.Size(150, 40);
-            this.mnButton1.TabIndex = 1;
-            this.mnButton1.Text = "mnButton1";
-            this.mnButton1.UseVisualStyleBackColor = false;
-            // 
-            // mnButton2
-            // 
-            this.mnButton2.BackColor = System.Drawing.Color.MediumSlateBlue;
-            this.mnButton2.BorderColor = System.Drawing.Color.White;
-            this.mnButton2.BorderRadius = 20;
-            this.mnButton2.BorderSize = 0;
-            this.mnButton2.FlatAppearance.BorderSize = 0;
-            this.mnButton2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.mnButton2.ForeColor = System.Drawing.Color.DarkSlateBlue;
-            this.mnButton2.Location = new System.Drawing.Point(27, 211);
-            this.mnButton2.Name = "mnButton2";
-            this.mnButton2.Size = new System.Drawing.Size(150, 40);
-            this.mnButton2.TabIndex = 1;
-            this.mnButton2.Text = "mnButton1";
-            this.mnButton2.UseVisualStyleBackColor = false;
-            // 
-            // mnButton3
-            // 
-            this.mnButton3.BackColor = System.Drawing.Color.MediumSlateBlue;
-            this.mnButton3.BorderColor = System.Drawing.Color.White;
-            this.mnButton3.BorderRadius = 0;
-            this.mnButton3.BorderSize = 0;
-            this.mnButton3.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.mnButton3.FlatAppearance.BorderSize = 0;
-            this.mnButton3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.mnButton3.ForeColor = System.Drawing.Color.DarkSlateBlue;
-            this.mnButton3.Image = global::Viwe.Properties.Resources.leave;
-            this.mnButton3.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.mnButton3.Location = new System.Drawing.Point(0, 403);
-            this.mnButton3.Name = "mnButton3";
-            this.mnButton3.Size = new System.Drawing.Size(200, 47);
-            this.mnButton3.TabIndex = 1;
-            this.mnButton3.Text = "mnButton1";
-            this.mnButton3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.mnButton3.UseVisualStyleBackColor = false;
-            // 
-            // mnButton4
-            // 
-            this.mnButton4.BackColor = System.Drawing.Color.MediumSlateBlue;
-            this.mnButton4.BorderColor = System.Drawing.Color.White;
-            this.mnButton4.BorderRadius = 20;
-            this.mnButton4.BorderSize = 0;
-            this.mnButton4.FlatAppearance.BorderSize = 0;
-            this.mnButton4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.mnButton4.ForeColor = System.Drawing.Color.DarkSlateBlue;
-            this.mnButton4.Location = new System.Drawing.Point(27, 257);
-            this.mnButton4.Name = "mnButton4";
-            this.mnButton4.Size = new System.Drawing.Size(150, 40);
-            this.mnButton4.TabIndex = 1;
-            this.mnButton4.Text = "mnButton1";
-            this.mnButton4.UseVisualStyleBackColor = false;
+            this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel2.Location = new System.Drawing.Point(200, 0);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(600, 450);
+            this.panel2.TabIndex = 1;
             // 
             // frmDashBoardMesero
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.ClientSize = new System.Drawing.Size(800, 450);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
@@ -159,9 +161,9 @@
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Panel panel2;
-        private controles.MNButton mnButton3;
-        private controles.MNButton mnButton2;
-        private controles.MNButton mnButton1;
-        private controles.MNButton mnButton4;
+        private controles.MNButton btnCloseSeccion;
+        private controles.MNButton btnMesas;
+        private controles.MNButton btnMenu;
+        private controles.MNButton btnFactura;
     }
 }

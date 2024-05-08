@@ -33,6 +33,12 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="BouncyCastle.Crypto, Version=1.8.9.0, Culture=neutral, PublicKeyToken=0e99375e54769942">
+      <HintPath>..\packages\BouncyCastle.1.8.9\lib\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.3, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\iTextSharp.5.5.13.3\lib\itextsharp.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
@@ -46,6 +52,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="controles\cardMenu.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="controles\cardMenu.Designer.cs">
+      <DependentUpon>cardMenu.cs</DependentUpon>
+    </Compile>
     <Compile Include="controles\MNButton.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -70,14 +82,53 @@
     <Compile Include="frmDashBoardMesero.Designer.cs">
       <DependentUpon>frmDashBoardMesero.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmDashBordAdmin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDashBordAdmin.Designer.cs">
+      <DependentUpon>frmDashBordAdmin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmFacturaMesero.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmFacturaMesero.Designer.cs">
+      <DependentUpon>frmFacturaMesero.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmInventarioChef.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInventarioChef.Designer.cs">
+      <DependentUpon>frmInventarioChef.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmLogin.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmLogin.Designer.cs">
       <DependentUpon>FrmLogin.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmMenuMesero.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMenuMesero.Designer.cs">
+      <DependentUpon>frmMenuMesero.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmMesasMesero.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMesasMesero.Designer.cs">
+      <DependentUpon>frmMesasMesero.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmPedidosChef.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPedidosChef.Designer.cs">
+      <DependentUpon>frmPedidosChef.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="controles\cardMenu.resx">
+      <DependentUpon>cardMenu.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="controles\MNTextBox.resx">
       <DependentUpon>MNTextBox.cs</DependentUpon>
     </EmbeddedResource>
@@ -87,8 +138,26 @@
     <EmbeddedResource Include="frmDashBoardMesero.resx">
       <DependentUpon>frmDashBoardMesero.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmDashBordAdmin.resx">
+      <DependentUpon>frmDashBordAdmin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmFacturaMesero.resx">
+      <DependentUpon>frmFacturaMesero.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInventarioChef.resx">
+      <DependentUpon>frmInventarioChef.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmLogin.resx">
       <DependentUpon>FrmLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMenuMesero.resx">
+      <DependentUpon>frmMenuMesero.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMesasMesero.resx">
+      <DependentUpon>frmMesasMesero.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPedidosChef.resx">
+      <DependentUpon>frmPedidosChef.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -100,6 +169,7 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -134,6 +204,15 @@
       <Project>{E4EE866B-0FA9-45C6-AFC6-E458F8249FC4}</Project>
       <Name>LogicaNegocio</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Mesa.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Facturas\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\logoMenuMaster.ico" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
