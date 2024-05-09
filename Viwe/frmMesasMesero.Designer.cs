@@ -33,6 +33,7 @@
             // 
             // panelPrincipal
             // 
+            this.panelPrincipal.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.panelPrincipal.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.panelPrincipal.BorderColor = System.Drawing.Color.White;
             this.panelPrincipal.BorderRadius = 40;

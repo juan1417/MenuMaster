@@ -24,5 +24,30 @@ namespace Viwe
             InitializeComponent();
             
         }
+
+        private void frmDashBoardMesero_Load(object sender, EventArgs e)
+        {
+            frmMesasMesero frmMesa = new frmMesasMesero();
+            frmMesa.TopLevel = false;
+            frmMesa.FormBorderStyle = FormBorderStyle.None;
+            panelPrincipal.Controls.Add(frmMesa);
+            frmMesa.Dock = DockStyle.Fill;
+            frmMesa.Show();
+        }
+
+        private void btnMenu_Click(object sender, EventArgs e)
+        {
+            if(panelPrincipal.Controls.Count > 0)
+            {
+                panelPrincipal.Controls.Clear();
+            }
+
+
+        }
+
+        private void LoadForms(Form form)
+        {
+
+        }
     }
 }
