@@ -67,7 +67,8 @@ create table HistorialCompras(
 
 
 insert into Usuarios values(0, 'ADMIN', 'admin', '1234', 'a@gmail.com', 'admin');
-insert into Usuarios values(1, 'Pepé', 'C-01', 'pepe1234', 'pepe@gmail.com','chef');
+insert into Usuarios(NombreU,UserU,Pass,Email,TipoU) values('Pepé', 'C-01', 'pepe1234', 'pepe@gmail.com', 'chef');
+insert into Usuarios(NombreU,UserU,Pass,Email,TipoU) values('juen pablo', 'M-01', 'juan1234', 'juan@gmail.com', 'mesero');
 
 select * from Usuarios
 
@@ -86,11 +87,10 @@ alter procedure SP_CrearUsuario
 	@UserU varchar(23),
 	@pass varchar(18),
 	@Email varchar(100),
-	@TipoU varchar(20),
-	@Nit varchar(35)
+	@TipoU varchar(20)
 )as
 begin
-	insert into Usuarios(NombreU, UserU, pass, Email, TipoU, Nit) Values(@Nombre, @UserU, @pass, @Email, @TipoU, @Nit)
+	insert into Usuarios(NombreU,UserU,Pass,Email,TipoU) Values(@Nombre, @UserU, @pass, @Email, @TipoU)
 	select SCOPE_IDENTITY()
 end 
 
