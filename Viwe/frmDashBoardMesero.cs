@@ -22,32 +22,54 @@ namespace Viwe
         public frmDashBoardMesero()
         {
             InitializeComponent();
-            
+            this.FormClosing += frmClosing;
+
         }
 
         private void frmDashBoardMesero_Load(object sender, EventArgs e)
         {
-            frmMesasMesero frmMesa = new frmMesasMesero();
-            frmMesa.TopLevel = false;
-            frmMesa.FormBorderStyle = FormBorderStyle.None;
-            panelPrincipal.Controls.Add(frmMesa);
-            frmMesa.Dock = DockStyle.Fill;
-            frmMesa.Show();
+            LoadForms(new frmMesasMesero());
         }
 
         private void btnMenu_Click(object sender, EventArgs e)
         {
-            if(panelPrincipal.Controls.Count > 0)
-            {
-                panelPrincipal.Controls.Clear();
-            }
 
+            LoadForms(new frmMenuMesero());
 
+        }
+
+        private void btnFactura_Click(object sender, EventArgs e)
+        {
+            LoadForms(new frmFacturaMesero());
+        }
+
+        private void btnMesas_Click(object sender, EventArgs e)
+        {
+            LoadForms(new frmMesasMesero());
         }
 
         private void LoadForms(Form form)
         {
+            if (panelPrincipal.Controls.Count > 0)
+            {
+                panelPrincipal.Controls.Clear();
+            }
+            form.TopLevel = false;
+            form.FormBorderStyle = FormBorderStyle.None;
+            form.Dock = DockStyle.Fill;
+            panelPrincipal.Controls.Add(form);
+            form.Show();
+        }
+        private void frmClosing(object sender, FormClosingEventArgs e)
+        {
 
+            DialogResult resultado = MessageBox.Show("¿Estás seguro de que quieres salir?", "Confirmar salida", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (resultado != DialogResult.No)
+            {
+                Application.Exit();
+            }
+            
         }
     }
 }

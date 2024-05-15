@@ -70,6 +70,12 @@
     <Compile Include="controles\MNTextBox.Designer.cs">
       <DependentUpon>MNTextBox.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmComprasAdmin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmComprasAdmin.Designer.cs">
+      <DependentUpon>frmComprasAdmin.cs</DependentUpon>
+    </Compile>
     <Compile Include="frmDashBoardChef.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -100,6 +106,12 @@
     <Compile Include="frmInventarioChef.Designer.cs">
       <DependentUpon>frmInventarioChef.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmInventraioAdmin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInventraioAdmin.Designer.cs">
+      <DependentUpon>frmInventraioAdmin.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmLogin.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -124,6 +136,12 @@
     <Compile Include="frmPedidosChef.Designer.cs">
       <DependentUpon>frmPedidosChef.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmUsuariosAdmin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmUsuariosAdmin.Designer.cs">
+      <DependentUpon>frmUsuariosAdmin.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="controles\cardMenu.resx">
@@ -131,6 +149,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="controles\MNTextBox.resx">
       <DependentUpon>MNTextBox.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmComprasAdmin.resx">
+      <DependentUpon>frmComprasAdmin.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmDashBoardChef.resx">
       <DependentUpon>frmDashBoardChef.cs</DependentUpon>
@@ -147,6 +168,9 @@
     <EmbeddedResource Include="frmInventarioChef.resx">
       <DependentUpon>frmInventarioChef.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmInventraioAdmin.resx">
+      <DependentUpon>frmInventraioAdmin.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmLogin.resx">
       <DependentUpon>FrmLogin.cs</DependentUpon>
     </EmbeddedResource>
@@ -158,6 +182,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmPedidosChef.resx">
       <DependentUpon>frmPedidosChef.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmUsuariosAdmin.resx">
+      <DependentUpon>frmUsuariosAdmin.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
