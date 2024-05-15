@@ -48,7 +48,7 @@
             this.panelMenu.Dock = System.Windows.Forms.DockStyle.Left;
             this.panelMenu.Location = new System.Drawing.Point(0, 0);
             this.panelMenu.Name = "panelMenu";
-            this.panelMenu.Size = new System.Drawing.Size(200, 450);
+            this.panelMenu.Size = new System.Drawing.Size(200, 489);
             this.panelMenu.TabIndex = 0;
             // 
             // btnPedidos
@@ -61,7 +61,7 @@
             this.btnPedidos.FlatAppearance.BorderSize = 0;
             this.btnPedidos.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnPedidos.ForeColor = System.Drawing.Color.DarkSlateBlue;
-            this.btnPedidos.Location = new System.Drawing.Point(23, 256);
+            this.btnPedidos.Location = new System.Drawing.Point(23, 275);
             this.btnPedidos.Name = "btnPedidos";
             this.btnPedidos.Size = new System.Drawing.Size(150, 58);
             this.btnPedidos.TabIndex = 1;
@@ -78,7 +78,7 @@
             this.btnInventario.FlatAppearance.BorderSize = 0;
             this.btnInventario.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnInventario.ForeColor = System.Drawing.Color.DarkSlateBlue;
-            this.btnInventario.Location = new System.Drawing.Point(23, 192);
+            this.btnInventario.Location = new System.Drawing.Point(23, 211);
             this.btnInventario.Name = "btnInventario";
             this.btnInventario.Size = new System.Drawing.Size(150, 58);
             this.btnInventario.TabIndex = 1;
@@ -97,7 +97,7 @@
             this.btnLeave.ForeColor = System.Drawing.Color.DarkSlateBlue;
             this.btnLeave.Image = global::Viwe.Properties.Resources.leave;
             this.btnLeave.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.btnLeave.Location = new System.Drawing.Point(0, 402);
+            this.btnLeave.Location = new System.Drawing.Point(0, 441);
             this.btnLeave.Name = "btnLeave";
             this.btnLeave.Size = new System.Drawing.Size(200, 48);
             this.btnLeave.TabIndex = 1;
@@ -122,14 +122,14 @@
             this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel2.Location = new System.Drawing.Point(200, 0);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(600, 450);
+            this.panel2.Size = new System.Drawing.Size(816, 489);
             this.panel2.TabIndex = 1;
             // 
             // frmDashBoardChef
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(1016, 489);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panelMenu);
             this.Name = "frmDashBoardChef";
