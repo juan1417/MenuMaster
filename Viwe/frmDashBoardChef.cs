@@ -20,6 +20,7 @@ namespace Viwe
         private Color ForeSeccion = Color.FromArgb(61, 61, 61);
         public frmDashBoardChef()
         {
+            this.MinimumSize = new System.Drawing.Size(1032, 528);
             InitializeComponent();
             BackColor = Background;
             btnInventario.BackColor = ButonColor;

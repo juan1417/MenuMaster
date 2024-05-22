@@ -42,12 +42,8 @@ namespace Viwe
         private void frmClosing(object sender, FormClosingEventArgs e)
         {
 
-            DialogResult resultado = MessageBox.Show("¿Estás seguro de que quieres salir?", "Confirmar salida", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-
-            if (resultado != DialogResult.Yes)
-            {
-                Application.Exit();
-            }
+            Application.Exit();
+      
         }
 
 

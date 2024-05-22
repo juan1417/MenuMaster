@@ -43,6 +43,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ClsInventarioLn.cs" />
+    <Compile Include="ClsMenuLn.cs" />
+    <Compile Include="ClsPedidosLn.cs" />
     <Compile Include="ClsUsuariosLn.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

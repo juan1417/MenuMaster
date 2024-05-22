@@ -29,14 +29,16 @@
         private void InitializeComponent()
         {
             this.mnCard1 = new Viwe.controles.MNCard();
-            this.txtNombre = new Viwe.controles.MNTextBox();
-            this.btnRealizar = new Viwe.controles.MNButton();
-            this.btnEntregar = new Viwe.controles.MNButton();
-            this.dgvInventario = new System.Windows.Forms.DataGridView();
-            this.mnButton1 = new Viwe.controles.MNButton();
-            this.mnTextBox1 = new Viwe.controles.MNTextBox();
             this.mnTextBox2 = new Viwe.controles.MNTextBox();
             this.mnTextBox3 = new Viwe.controles.MNTextBox();
+            this.mnTextBox1 = new Viwe.controles.MNTextBox();
+            this.txtNombre = new Viwe.controles.MNTextBox();
+            this.btnBorrar = new Viwe.controles.MNButton();
+            this.btnBuscar = new Viwe.controles.MNButton();
+            this.btnEditar = new Viwe.controles.MNButton();
+            this.dgvInventario = new System.Windows.Forms.DataGridView();
+            this.Editar = new System.Windows.Forms.DataGridViewImageColumn();
+            this.btnAgregar = new Viwe.controles.MNButton();
             this.mnCard1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvInventario)).BeginInit();
             this.SuspendLayout();
@@ -51,9 +53,10 @@
             this.mnCard1.Controls.Add(this.mnTextBox3);
             this.mnCard1.Controls.Add(this.mnTextBox1);
             this.mnCard1.Controls.Add(this.txtNombre);
-            this.mnCard1.Controls.Add(this.mnButton1);
-            this.mnCard1.Controls.Add(this.btnRealizar);
-            this.mnCard1.Controls.Add(this.btnEntregar);
+            this.mnCard1.Controls.Add(this.btnBorrar);
+            this.mnCard1.Controls.Add(this.btnAgregar);
+            this.mnCard1.Controls.Add(this.btnBuscar);
+            this.mnCard1.Controls.Add(this.btnEditar);
             this.mnCard1.Controls.Add(this.dgvInventario);
             this.mnCard1.ForeColor = System.Drawing.Color.DarkSlateBlue;
             this.mnCard1.Location = new System.Drawing.Point(34, 34);
@@ -62,103 +65,6 @@
             this.mnCard1.Padding = new System.Windows.Forms.Padding(10);
             this.mnCard1.Size = new System.Drawing.Size(732, 382);
             this.mnCard1.TabIndex = 2;
-            // 
-            // txtNombre
-            // 
-            this.txtNombre.BackColor = System.Drawing.Color.Gold;
-            this.txtNombre.BorderColor = System.Drawing.Color.Transparent;
-            this.txtNombre.BorderFocusColor = System.Drawing.Color.HotPink;
-            this.txtNombre.BorderRadius = 15;
-            this.txtNombre.BorderSize = 2;
-            this.txtNombre.Location = new System.Drawing.Point(22, 242);
-            this.txtNombre.Multiline = true;
-            this.txtNombre.Name = "txtNombre";
-            this.txtNombre.Padding = new System.Windows.Forms.Padding(10, 7, 10, 7);
-            this.txtNombre.PassChar = '\0';
-            this.txtNombre.PasswordChar = false;
-            this.txtNombre.PlaceholderColor = System.Drawing.Color.White;
-            this.txtNombre.PlaceholderText = "Nombre";
-            this.txtNombre.Size = new System.Drawing.Size(236, 41);
-            this.txtNombre.TabIndex = 2;
-            this.txtNombre.Texts = "";
-            this.txtNombre.UnderlinedStyle = false;
-            // 
-            // btnRealizar
-            // 
-            this.btnRealizar.BackColor = System.Drawing.Color.Gold;
-            this.btnRealizar.BorderColor = System.Drawing.Color.White;
-            this.btnRealizar.BorderRadius = 40;
-            this.btnRealizar.BorderSize = 0;
-            this.btnRealizar.FlatAppearance.BorderSize = 0;
-            this.btnRealizar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRealizar.ForeColor = System.Drawing.Color.Green;
-            this.btnRealizar.Location = new System.Drawing.Point(385, 169);
-            this.btnRealizar.Name = "btnRealizar";
-            this.btnRealizar.Size = new System.Drawing.Size(127, 56);
-            this.btnRealizar.TabIndex = 1;
-            this.btnRealizar.Text = "Buscar";
-            this.btnRealizar.UseVisualStyleBackColor = false;
-            // 
-            // btnEntregar
-            // 
-            this.btnEntregar.BackColor = System.Drawing.Color.Gold;
-            this.btnEntregar.BorderColor = System.Drawing.Color.White;
-            this.btnEntregar.BorderRadius = 40;
-            this.btnEntregar.BorderSize = 0;
-            this.btnEntregar.FlatAppearance.BorderSize = 0;
-            this.btnEntregar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnEntregar.ForeColor = System.Drawing.Color.Green;
-            this.btnEntregar.Location = new System.Drawing.Point(22, 169);
-            this.btnEntregar.Name = "btnEntregar";
-            this.btnEntregar.Size = new System.Drawing.Size(122, 56);
-            this.btnEntregar.TabIndex = 1;
-            this.btnEntregar.Text = "editar";
-            this.btnEntregar.UseVisualStyleBackColor = false;
-            // 
-            // dgvInventario
-            // 
-            this.dgvInventario.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvInventario.Location = new System.Drawing.Point(13, 13);
-            this.dgvInventario.Name = "dgvInventario";
-            this.dgvInventario.Size = new System.Drawing.Size(706, 150);
-            this.dgvInventario.TabIndex = 0;
-            this.dgvInventario.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvInventario_CellContentClick);
-            // 
-            // mnButton1
-            // 
-            this.mnButton1.BackColor = System.Drawing.Color.Gold;
-            this.mnButton1.BorderColor = System.Drawing.Color.White;
-            this.mnButton1.BorderRadius = 40;
-            this.mnButton1.BorderSize = 0;
-            this.mnButton1.FlatAppearance.BorderSize = 0;
-            this.mnButton1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.mnButton1.ForeColor = System.Drawing.Color.Green;
-            this.mnButton1.Location = new System.Drawing.Point(204, 169);
-            this.mnButton1.Name = "mnButton1";
-            this.mnButton1.Size = new System.Drawing.Size(127, 56);
-            this.mnButton1.TabIndex = 1;
-            this.mnButton1.Text = "Borrar";
-            this.mnButton1.UseVisualStyleBackColor = false;
-            // 
-            // mnTextBox1
-            // 
-            this.mnTextBox1.BackColor = System.Drawing.Color.Gold;
-            this.mnTextBox1.BorderColor = System.Drawing.Color.Transparent;
-            this.mnTextBox1.BorderFocusColor = System.Drawing.Color.HotPink;
-            this.mnTextBox1.BorderRadius = 15;
-            this.mnTextBox1.BorderSize = 2;
-            this.mnTextBox1.Location = new System.Drawing.Point(324, 242);
-            this.mnTextBox1.Multiline = true;
-            this.mnTextBox1.Name = "mnTextBox1";
-            this.mnTextBox1.Padding = new System.Windows.Forms.Padding(10, 7, 10, 7);
-            this.mnTextBox1.PassChar = '\0';
-            this.mnTextBox1.PasswordChar = false;
-            this.mnTextBox1.PlaceholderColor = System.Drawing.Color.White;
-            this.mnTextBox1.PlaceholderText = "Usuario";
-            this.mnTextBox1.Size = new System.Drawing.Size(236, 41);
-            this.mnTextBox1.TabIndex = 2;
-            this.mnTextBox1.Texts = "";
-            this.mnTextBox1.UnderlinedStyle = false;
             // 
             // mnTextBox2
             // 
@@ -200,6 +106,126 @@
             this.mnTextBox3.Texts = "";
             this.mnTextBox3.UnderlinedStyle = false;
             // 
+            // mnTextBox1
+            // 
+            this.mnTextBox1.BackColor = System.Drawing.Color.Gold;
+            this.mnTextBox1.BorderColor = System.Drawing.Color.Transparent;
+            this.mnTextBox1.BorderFocusColor = System.Drawing.Color.HotPink;
+            this.mnTextBox1.BorderRadius = 15;
+            this.mnTextBox1.BorderSize = 2;
+            this.mnTextBox1.Location = new System.Drawing.Point(324, 242);
+            this.mnTextBox1.Multiline = true;
+            this.mnTextBox1.Name = "mnTextBox1";
+            this.mnTextBox1.Padding = new System.Windows.Forms.Padding(10, 7, 10, 7);
+            this.mnTextBox1.PassChar = '\0';
+            this.mnTextBox1.PasswordChar = false;
+            this.mnTextBox1.PlaceholderColor = System.Drawing.Color.White;
+            this.mnTextBox1.PlaceholderText = "Usuario";
+            this.mnTextBox1.Size = new System.Drawing.Size(236, 41);
+            this.mnTextBox1.TabIndex = 2;
+            this.mnTextBox1.Texts = "";
+            this.mnTextBox1.UnderlinedStyle = false;
+            // 
+            // txtNombre
+            // 
+            this.txtNombre.BackColor = System.Drawing.Color.Gold;
+            this.txtNombre.BorderColor = System.Drawing.Color.Transparent;
+            this.txtNombre.BorderFocusColor = System.Drawing.Color.HotPink;
+            this.txtNombre.BorderRadius = 15;
+            this.txtNombre.BorderSize = 2;
+            this.txtNombre.Location = new System.Drawing.Point(22, 242);
+            this.txtNombre.Multiline = true;
+            this.txtNombre.Name = "txtNombre";
+            this.txtNombre.Padding = new System.Windows.Forms.Padding(10, 7, 10, 7);
+            this.txtNombre.PassChar = '\0';
+            this.txtNombre.PasswordChar = false;
+            this.txtNombre.PlaceholderColor = System.Drawing.Color.White;
+            this.txtNombre.PlaceholderText = "Nombre";
+            this.txtNombre.Size = new System.Drawing.Size(236, 41);
+            this.txtNombre.TabIndex = 2;
+            this.txtNombre.Texts = "";
+            this.txtNombre.UnderlinedStyle = false;
+            // 
+            // btnBorrar
+            // 
+            this.btnBorrar.BackColor = System.Drawing.Color.Gold;
+            this.btnBorrar.BorderColor = System.Drawing.Color.White;
+            this.btnBorrar.BorderRadius = 40;
+            this.btnBorrar.BorderSize = 0;
+            this.btnBorrar.FlatAppearance.BorderSize = 0;
+            this.btnBorrar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBorrar.ForeColor = System.Drawing.Color.Green;
+            this.btnBorrar.Location = new System.Drawing.Point(204, 169);
+            this.btnBorrar.Name = "btnBorrar";
+            this.btnBorrar.Size = new System.Drawing.Size(127, 56);
+            this.btnBorrar.TabIndex = 1;
+            this.btnBorrar.Text = "Borrar";
+            this.btnBorrar.UseVisualStyleBackColor = false;
+            // 
+            // btnBuscar
+            // 
+            this.btnBuscar.BackColor = System.Drawing.Color.Gold;
+            this.btnBuscar.BorderColor = System.Drawing.Color.White;
+            this.btnBuscar.BorderRadius = 40;
+            this.btnBuscar.BorderSize = 0;
+            this.btnBuscar.FlatAppearance.BorderSize = 0;
+            this.btnBuscar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBuscar.ForeColor = System.Drawing.Color.Green;
+            this.btnBuscar.Location = new System.Drawing.Point(385, 169);
+            this.btnBuscar.Name = "btnBuscar";
+            this.btnBuscar.Size = new System.Drawing.Size(127, 56);
+            this.btnBuscar.TabIndex = 1;
+            this.btnBuscar.Text = "Buscar";
+            this.btnBuscar.UseVisualStyleBackColor = false;
+            // 
+            // btnEditar
+            // 
+            this.btnEditar.BackColor = System.Drawing.Color.Gold;
+            this.btnEditar.BorderColor = System.Drawing.Color.White;
+            this.btnEditar.BorderRadius = 40;
+            this.btnEditar.BorderSize = 0;
+            this.btnEditar.FlatAppearance.BorderSize = 0;
+            this.btnEditar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnEditar.ForeColor = System.Drawing.Color.Green;
+            this.btnEditar.Location = new System.Drawing.Point(22, 169);
+            this.btnEditar.Name = "btnEditar";
+            this.btnEditar.Size = new System.Drawing.Size(122, 56);
+            this.btnEditar.TabIndex = 1;
+            this.btnEditar.Text = "editar";
+            this.btnEditar.UseVisualStyleBackColor = false;
+            // 
+            // dgvInventario
+            // 
+            this.dgvInventario.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvInventario.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.Editar});
+            this.dgvInventario.Location = new System.Drawing.Point(13, 13);
+            this.dgvInventario.Name = "dgvInventario";
+            this.dgvInventario.Size = new System.Drawing.Size(706, 150);
+            this.dgvInventario.TabIndex = 0;
+            this.dgvInventario.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvInventario_CellContentClick);
+            // 
+            // Editar
+            // 
+            this.Editar.HeaderText = "Editar";
+            this.Editar.Name = "Editar";
+            // 
+            // btnAgregar
+            // 
+            this.btnAgregar.BackColor = System.Drawing.Color.Gold;
+            this.btnAgregar.BorderColor = System.Drawing.Color.White;
+            this.btnAgregar.BorderRadius = 40;
+            this.btnAgregar.BorderSize = 0;
+            this.btnAgregar.FlatAppearance.BorderSize = 0;
+            this.btnAgregar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAgregar.ForeColor = System.Drawing.Color.Green;
+            this.btnAgregar.Location = new System.Drawing.Point(550, 169);
+            this.btnAgregar.Name = "btnAgregar";
+            this.btnAgregar.Size = new System.Drawing.Size(127, 56);
+            this.btnAgregar.TabIndex = 1;
+            this.btnAgregar.Text = "Agregar";
+            this.btnAgregar.UseVisualStyleBackColor = false;
+            // 
             // frmUsuariosAdmin
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -219,12 +245,14 @@
 
         private controles.MNCard mnCard1;
         private controles.MNTextBox txtNombre;
-        private controles.MNButton btnRealizar;
-        private controles.MNButton btnEntregar;
+        private controles.MNButton btnBuscar;
+        private controles.MNButton btnEditar;
         private System.Windows.Forms.DataGridView dgvInventario;
         private controles.MNTextBox mnTextBox2;
         private controles.MNTextBox mnTextBox1;
-        private controles.MNButton mnButton1;
+        private controles.MNButton btnBorrar;
         private controles.MNTextBox mnTextBox3;
+        private System.Windows.Forms.DataGridViewImageColumn Editar;
+        private controles.MNButton btnAgregar;
     }
 }

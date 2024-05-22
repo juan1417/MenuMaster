@@ -63,7 +63,6 @@ namespace LogicaNegocio
                             objUsuario.Password = item["Pass"].ToString();
                             objUsuario.Email = item["Email"].ToString();
                             objUsuario.TipoUsuario = item["TipoU"].ToString();
-                            objUsuario.Nit = item["Nit"].ToString();
 
                         }
                     }

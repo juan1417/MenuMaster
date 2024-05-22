@@ -41,6 +41,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Clsfactura.cs" />
+    <Compile Include="ClsFaturaDetallada.cs" />
+    <Compile Include="ClsHistorialCompras.cs" />
+    <Compile Include="ClsInventario.cs" />
+    <Compile Include="ClsMenus.cs" />
+    <Compile Include="ClsPedidos.cs" />
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
