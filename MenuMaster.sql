@@ -2,9 +2,8 @@ create database DBMenuMaster
 
 use DBMenuMaster
 
-
 create table InventarioProductos(
-	IDI int primary key,
+	IDI int identity primary key,
 	NombreP varchar(20) not null,
 	Descripcion varchar(100) not null,
 	cantidad bigint not null
@@ -12,7 +11,7 @@ create table InventarioProductos(
 
 
 create table Menus (
-	IdM int primary key,
+	IdM int identity primary key,
 	IDI int,
 	NombreM varchar(25) not null,
 	Descripcion varchar(100) not null,
@@ -27,11 +26,12 @@ create table Pedidos(
 	IDM int,
 	Cantidad int not null,
 	PrecioTotal money,
+	Estado varchar(50),
 	foreign key (IDM) references Menus(IdM)
 );
 
 create table Usuarios(
-	IdU int primary key,
+	IdU int identity primary key,
 	NombreU varchar(100) not null,
 	UserU varchar(23) not null,
 	Pass varchar(18) not null,
@@ -40,7 +40,7 @@ create table Usuarios(
 
 );  
 create table Facturas(
-	IDF int primary key,
+	IDF int identity primary key,
 	IDU int,
 	CodigoP varchar(20) not null,
 	Fecha date not null,
@@ -61,17 +61,20 @@ create table HistorialCompras(
 	IdH int primary key,
 	CodigoF varchar(15),
 	Fecha datetime
+	foreign key (CodigoF) references FacturasDetalladas(CodigoF)
 );
 
 
 
 
-insert into Usuarios values(0, 'ADMIN', 'admin', '1234', 'a@gmail.com', 'admin');
+insert into Usuarios(NombreU,UserU,Pass,Email,TipoU) values('ADMIN', 'admin', '1234', 'a@gmail.com', 'admin');
 insert into Usuarios(NombreU,UserU,Pass,Email,TipoU) values('Pepé', 'C-01', 'pepe1234', 'pepe@gmail.com', 'chef');
 insert into Usuarios(NombreU,UserU,Pass,Email,TipoU) values('juen pablo', 'M-01', 'juan1234', 'juan@gmail.com', 'mesero');
 
 select * from Usuarios
 
+
+-- usuarios
 go
 create procedure SP_IndexUsuario
 as
@@ -81,7 +84,7 @@ end
 
 
 go 
-alter procedure SP_CrearUsuario
+create procedure SP_CrearUsuario
 (
 	@Nombre varchar(100),
 	@UserU varchar(23),
@@ -90,7 +93,7 @@ alter procedure SP_CrearUsuario
 	@TipoU varchar(20)
 )as
 begin
-	insert into Usuarios(NombreU,UserU,Pass,Email,TipoU) Values(@Nombre, @UserU, @pass, @Email, @TipoU)
+	insert into Usuarios(NombreU,UserU,Pass,Email,TipoU) Values(@Nombre, @UserU, @pass, @Email, @TipoU);
 	select SCOPE_IDENTITY()
 end 
 
@@ -104,3 +107,98 @@ as
 begin
 	select * from Usuarios where @UserU = UserU and @Pass = Pass
 end
+
+
+-- Menus
+go
+create procedure SP_IndexMenu
+as
+begin 
+ select * from Menus
+end
+
+-- Pedidos
+go
+create procedure SP_IndexPedidos
+as
+begin
+	select * from Pedidos
+end
+
+go 
+create procedure SP_EnviarPedido
+(@idMenu int,
+@cantidad int,
+@Precio Money
+)
+as
+begin
+	insert into Pedidos(IDM, Cantidad, PrecioTotal, Estado) values(@idMenu, @cantidad, @Precio, 'Pendiente')
+	select SCOPE_IDENTITY()
+end
+
+go
+create procedure SP_RealizarPedidos
+@CodigoP varchar(20)
+as
+begin
+	update Pedidos set Estado='Pendiente'
+	where CodigoP = @CodigoP
+	select SCOPE_IDENTITY()
+end
+
+go
+create procedure SP_EntregarPedidos
+@CodigoP varchar(20)
+as
+begin
+	update Pedidos set Estado='Entregado'
+	where CodigoP = @CodigoP
+	select SCOPE_IDENTITY()
+end
+
+-- inventario
+
+go
+create procedure SP_indexInventario
+as
+begin 
+select * from InventarioProductos
+end
+
+go 
+create procedure SP_editarInventario
+(
+@Nombre varchar(20),
+@descripcion varchar(100),
+@cantidad int
+)
+as
+begin
+	update InventarioProductos set NombreP= @Nombre, Descripcion = @descripcion, cantidad = @cantidad 
+	where NombreP = @Nombre
+	select SCOPE_IDENTITY()
+end
+
+go 
+create procedure SP_buscarInventario
+(
+@Nombre varchar(20)
+)
+as
+begin 
+	select * from InventarioProductos where NombreP = @Nombre
+end
+
+go 
+create procedure SP_deleteInventario
+@Nombre varchar(20)
+as
+begin
+	delete from InventarioProductos 
+	where NombreP = @Nombre
+	select SCOPE_IDENTITY()
+end
+
+
+insert into InventarioProductos(NombreP,Descripcion, cantidad) values()

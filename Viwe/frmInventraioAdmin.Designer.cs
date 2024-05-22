@@ -33,9 +33,10 @@
             this.txtDescripcion = new Viwe.controles.MNTextBox();
             this.txtNombre = new Viwe.controles.MNTextBox();
             this.btnBuscar = new Viwe.controles.MNButton();
+            this.mnButton1 = new Viwe.controles.MNButton();
             this.btnEditar = new Viwe.controles.MNButton();
             this.dgvInventario = new System.Windows.Forms.DataGridView();
-            this.mnButton1 = new Viwe.controles.MNButton();
+            this.Editar = new System.Windows.Forms.DataGridViewImageColumn();
             this.mnCard1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvInventario)).BeginInit();
             this.SuspendLayout();
@@ -137,30 +138,6 @@
             this.btnBuscar.Text = "Buscar";
             this.btnBuscar.UseVisualStyleBackColor = false;
             // 
-            // btnEditar
-            // 
-            this.btnEditar.BackColor = System.Drawing.Color.Gold;
-            this.btnEditar.BorderColor = System.Drawing.Color.White;
-            this.btnEditar.BorderRadius = 40;
-            this.btnEditar.BorderSize = 0;
-            this.btnEditar.FlatAppearance.BorderSize = 0;
-            this.btnEditar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnEditar.ForeColor = System.Drawing.Color.Green;
-            this.btnEditar.Location = new System.Drawing.Point(127, 199);
-            this.btnEditar.Name = "btnEditar";
-            this.btnEditar.Size = new System.Drawing.Size(122, 56);
-            this.btnEditar.TabIndex = 1;
-            this.btnEditar.Text = "editar";
-            this.btnEditar.UseVisualStyleBackColor = false;
-            // 
-            // dgvInventario
-            // 
-            this.dgvInventario.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvInventario.Location = new System.Drawing.Point(13, 43);
-            this.dgvInventario.Name = "dgvInventario";
-            this.dgvInventario.Size = new System.Drawing.Size(706, 150);
-            this.dgvInventario.TabIndex = 0;
-            // 
             // mnButton1
             // 
             this.mnButton1.BackColor = System.Drawing.Color.Gold;
@@ -176,6 +153,40 @@
             this.mnButton1.TabIndex = 1;
             this.mnButton1.Text = "Borrar";
             this.mnButton1.UseVisualStyleBackColor = false;
+            this.mnButton1.Click += new System.EventHandler(this.mnButton1_Click);
+            // 
+            // btnEditar
+            // 
+            this.btnEditar.BackColor = System.Drawing.Color.Gold;
+            this.btnEditar.BorderColor = System.Drawing.Color.White;
+            this.btnEditar.BorderRadius = 40;
+            this.btnEditar.BorderSize = 0;
+            this.btnEditar.FlatAppearance.BorderSize = 0;
+            this.btnEditar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnEditar.ForeColor = System.Drawing.Color.Green;
+            this.btnEditar.Location = new System.Drawing.Point(127, 199);
+            this.btnEditar.Name = "btnEditar";
+            this.btnEditar.Size = new System.Drawing.Size(122, 56);
+            this.btnEditar.TabIndex = 1;
+            this.btnEditar.Text = "editar";
+            this.btnEditar.UseVisualStyleBackColor = false;
+            this.btnEditar.Click += new System.EventHandler(this.btnEditar_Click);
+            // 
+            // dgvInventario
+            // 
+            this.dgvInventario.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvInventario.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.Editar});
+            this.dgvInventario.Location = new System.Drawing.Point(13, 43);
+            this.dgvInventario.Name = "dgvInventario";
+            this.dgvInventario.Size = new System.Drawing.Size(706, 150);
+            this.dgvInventario.TabIndex = 0;
+            this.dgvInventario.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvInventario_CellContentClick);
+            // 
+            // Editar
+            // 
+            this.Editar.HeaderText = "Editar";
+            this.Editar.Name = "Editar";
             // 
             // frmInventraioAdmin
             // 
@@ -186,6 +197,7 @@
             this.Controls.Add(this.mnCard1);
             this.Name = "frmInventraioAdmin";
             this.Text = "frmInventraioAdmin";
+            this.Load += new System.EventHandler(this.frmInventraioAdmin_Load);
             this.mnCard1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvInventario)).EndInit();
             this.ResumeLayout(false);
@@ -202,5 +214,6 @@
         private controles.MNButton btnEditar;
         private System.Windows.Forms.DataGridView dgvInventario;
         private controles.MNButton mnButton1;
+        private System.Windows.Forms.DataGridViewImageColumn Editar;
     }
 }

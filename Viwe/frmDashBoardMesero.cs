@@ -1,11 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Viwe
@@ -23,6 +17,7 @@ namespace Viwe
         {
             InitializeComponent();
             this.FormClosing += frmClosing;
+            this.MinimumSize = new System.Drawing.Size(1032, 528);
 
         }
 
@@ -63,13 +58,8 @@ namespace Viwe
         private void frmClosing(object sender, FormClosingEventArgs e)
         {
 
-            DialogResult resultado = MessageBox.Show("¿Estás seguro de que quieres salir?", "Confirmar salida", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            Application.Exit();
 
-            if (resultado != DialogResult.No)
-            {
-                Application.Exit();
-            }
-            
         }
     }
 }
