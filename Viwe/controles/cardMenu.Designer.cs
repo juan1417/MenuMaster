@@ -29,13 +29,13 @@
         private void InitializeComponent()
         {
             this.mnCard1 = new Viwe.controles.MNCard();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.imgM = new System.Windows.Forms.PictureBox();
             this.panel1 = new System.Windows.Forms.Panel();
             this.btnMore = new Viwe.controles.MNButton();
             this.btnComprar = new Viwe.controles.MNButton();
-            this.label1 = new System.Windows.Forms.Label();
+            this.Titulo = new System.Windows.Forms.Label();
             this.mnCard1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.imgM)).BeginInit();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -45,9 +45,9 @@
             this.mnCard1.BorderColor = System.Drawing.Color.White;
             this.mnCard1.BorderRadius = 40;
             this.mnCard1.BorderSize = 0;
-            this.mnCard1.Controls.Add(this.pictureBox1);
+            this.mnCard1.Controls.Add(this.imgM);
             this.mnCard1.Controls.Add(this.panel1);
-            this.mnCard1.Controls.Add(this.label1);
+            this.mnCard1.Controls.Add(this.Titulo);
             this.mnCard1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.mnCard1.ForeColor = System.Drawing.Color.DarkSlateBlue;
             this.mnCard1.Location = new System.Drawing.Point(0, 0);
@@ -55,16 +55,16 @@
             this.mnCard1.Size = new System.Drawing.Size(190, 190);
             this.mnCard1.TabIndex = 0;
             // 
-            // pictureBox1
+            // imgM
             // 
-            this.pictureBox1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pictureBox1.Image = global::Viwe.Properties.Resources.logoMenuMaster;
-            this.pictureBox1.Location = new System.Drawing.Point(0, 30);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(190, 97);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 2;
-            this.pictureBox1.TabStop = false;
+            this.imgM.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.imgM.Image = global::Viwe.Properties.Resources.logoMenuMaster;
+            this.imgM.Location = new System.Drawing.Point(0, 30);
+            this.imgM.Name = "imgM";
+            this.imgM.Size = new System.Drawing.Size(190, 97);
+            this.imgM.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.imgM.TabIndex = 2;
+            this.imgM.TabStop = false;
             // 
             // panel1
             // 
@@ -94,6 +94,7 @@
             this.btnMore.TabIndex = 0;
             this.btnMore.Text = "Mostrar más";
             this.btnMore.UseVisualStyleBackColor = false;
+            this.btnMore.Click += new System.EventHandler(this.btnMore_Click);
             // 
             // btnComprar
             // 
@@ -112,17 +113,17 @@
             this.btnComprar.Text = "Comprar";
             this.btnComprar.UseVisualStyleBackColor = false;
             // 
-            // label1
+            // Titulo
             // 
-            this.label1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.Black;
-            this.label1.Location = new System.Drawing.Point(0, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(190, 30);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "label1";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.Titulo.Dock = System.Windows.Forms.DockStyle.Top;
+            this.Titulo.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Titulo.ForeColor = System.Drawing.Color.Black;
+            this.Titulo.Location = new System.Drawing.Point(0, 0);
+            this.Titulo.Name = "Titulo";
+            this.Titulo.Size = new System.Drawing.Size(190, 30);
+            this.Titulo.TabIndex = 0;
+            this.Titulo.Text = "label1";
+            this.Titulo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // cardMenu
             // 
@@ -133,7 +134,7 @@
             this.Name = "cardMenu";
             this.Size = new System.Drawing.Size(190, 190);
             this.mnCard1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.imgM)).EndInit();
             this.panel1.ResumeLayout(false);
             this.ResumeLayout(false);
 
@@ -142,10 +143,10 @@
         #endregion
 
         private MNCard mnCard1;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Panel panel1;
         private MNButton btnMore;
         private MNButton btnComprar;
+        public System.Windows.Forms.Label Titulo;
+        public System.Windows.Forms.PictureBox imgM;
     }
 }

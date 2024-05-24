@@ -76,10 +76,11 @@ select * from Usuarios
 
 -- usuarios
 go
-create procedure SP_IndexUsuario
+alter procedure SP_IndexUsuario
 as
 begin
 	select * from Usuarios
+	where TipoU != 'admin'
 end
 
 
@@ -108,6 +109,40 @@ begin
 	select * from Usuarios where @UserU = UserU and @Pass = Pass
 end
 
+go
+alter procedure SP_BorrarUsuario
+@Nombre varchar(100),
+@UserU varchar(23)
+as
+begin
+	delete from Usuarios 
+	where  NombreU = @Nombre and UserU = @UserU
+	select SCOPE_IDENTITY()
+end
+
+go 
+create procedure SP_ReadUsuario
+@Nombre varchar(100)
+as
+begin
+	select * from Usuarios
+	where NombreU = @Nombre
+end
+
+go 
+alter procedure SP_UpdateUsuario
+	@id int,
+	@Nombre varchar(100),
+	@UserU varchar(23),
+	@pass varchar(18),
+	@Email varchar(100),
+	@TipoU varchar(20)
+as
+begin
+	update Usuarios set NombreU=@Nombre, UserU=@UserU, Pass=@pass, Email=@Email, TipoU=@TipoU
+	where IdU =@id
+	select SCOPE_IDENTITY()
+end
 
 -- Menus
 go
@@ -117,6 +152,9 @@ begin
  select * from Menus
 end
 
+insert into Menus(NombreM, Descripcion ,Precio ,Categoria ,ImgM ) Values
+('Hamburgesa', 'Hamburgesa sencilla con papas', 22000, 'comida', 'HamburgesaSPapas.png')
+delete from Menus where ImgM = 'HamburgesaSPapas'
 -- Pedidos
 go
 create procedure SP_IndexPedidos
@@ -201,4 +239,34 @@ begin
 end
 
 
-insert into InventarioProductos(NombreP,Descripcion, cantidad) values()
+insert into InventarioProductos(NombreP,Descripcion, cantidad) values('Carne rex','carne de rex con cortes de mariposa por libra','5')
+
+-- Comparas
+
+go
+create procedure SP_IndexCompras
+as
+begin
+	select CodigoF, Estado,Total ,Fecha from FacturasDetalladas 
+	inner join Facturas on FacturasDetalladas.IdF = Facturas.IDF
+end
+go
+create procedure SP_ReadCompras
+@Codigo varchar(15)
+as
+begin
+	select CodigoF, Estado,Total ,Fecha from FacturasDetalladas 
+	inner join Facturas on FacturasDetalladas.IdF = Facturas.IDF
+	where CodigoF =@Codigo
+end
+
+go
+create procedure SP_PagarCompras
+@Codigo varchar(15)
+as
+begin
+	update Facturas set Estado='pagado'
+	select CodigoF, Estado,Total ,Fecha from FacturasDetalladas 
+	inner join Facturas on FacturasDetalladas.IdF = Facturas.IDF
+	where CodigoF=@Codigo
+end

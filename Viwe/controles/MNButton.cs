@@ -15,6 +15,7 @@ namespace Viwe.controles
         private int borderSize = 0;
         private int borderRadius = 40;
         private Color borderColor = Color.White;
+        private string text = "";
 
         #endregion
 
@@ -22,6 +23,7 @@ namespace Viwe.controles
         public int BorderSize { get => borderSize; set => borderSize = value; }
         public int BorderRadius { get => borderRadius; set => borderRadius = value; }
         public Color BorderColor { get => borderColor; set => borderColor = value; }
+        public override string Text { get => text; set => text = value; }
         #endregion
 
         #region construtores    

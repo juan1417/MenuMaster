@@ -21,7 +21,6 @@ namespace Viwe
 
         private void Load_Table()
         {
-            int catidadMesas = 9;
             PictureBox[,] Mesas = new PictureBox[3, 3];
             Label[,] txt = new Label[3, 3];
             int count = 0;
