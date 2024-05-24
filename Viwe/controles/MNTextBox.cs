@@ -144,7 +144,7 @@ namespace Viwe.controles
         {
             get
             {
-                if (isPlaceholder) return "";
+                if (isPlaceholder) return textBox1.Text;
                 else return textBox1.Text;
             }
             set

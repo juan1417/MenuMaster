@@ -33,7 +33,6 @@
             this.txtDescripcion = new Viwe.controles.MNTextBox();
             this.txtNombre = new Viwe.controles.MNTextBox();
             this.btnBuscar = new Viwe.controles.MNButton();
-            this.mnButton1 = new Viwe.controles.MNButton();
             this.btnEditar = new Viwe.controles.MNButton();
             this.dgvInventario = new System.Windows.Forms.DataGridView();
             this.Editar = new System.Windows.Forms.DataGridViewImageColumn();
@@ -51,7 +50,6 @@
             this.mnCard1.Controls.Add(this.txtDescripcion);
             this.mnCard1.Controls.Add(this.txtNombre);
             this.mnCard1.Controls.Add(this.btnBuscar);
-            this.mnCard1.Controls.Add(this.mnButton1);
             this.mnCard1.Controls.Add(this.btnEditar);
             this.mnCard1.Controls.Add(this.dgvInventario);
             this.mnCard1.ForeColor = System.Drawing.Color.DarkSlateBlue;
@@ -79,7 +77,7 @@
             this.txtCantidad.PlaceholderText = "Cantidad";
             this.txtCantidad.Size = new System.Drawing.Size(236, 42);
             this.txtCantidad.TabIndex = 2;
-            this.txtCantidad.Texts = "";
+            this.txtCantidad.Texts = "Cantidad";
             this.txtCantidad.UnderlinedStyle = false;
             // 
             // txtDescripcion
@@ -99,7 +97,7 @@
             this.txtDescripcion.PlaceholderText = "Descripcion";
             this.txtDescripcion.Size = new System.Drawing.Size(243, 108);
             this.txtDescripcion.TabIndex = 2;
-            this.txtDescripcion.Texts = "";
+            this.txtDescripcion.Texts = "Descripcion";
             this.txtDescripcion.UnderlinedStyle = false;
             // 
             // txtNombre
@@ -119,7 +117,7 @@
             this.txtNombre.PlaceholderText = "Nombre";
             this.txtNombre.Size = new System.Drawing.Size(236, 41);
             this.txtNombre.TabIndex = 2;
-            this.txtNombre.Texts = "";
+            this.txtNombre.Texts = "Nombre";
             this.txtNombre.UnderlinedStyle = false;
             // 
             // btnBuscar
@@ -137,23 +135,7 @@
             this.btnBuscar.TabIndex = 1;
             this.btnBuscar.Text = "Buscar";
             this.btnBuscar.UseVisualStyleBackColor = false;
-            // 
-            // mnButton1
-            // 
-            this.mnButton1.BackColor = System.Drawing.Color.Gold;
-            this.mnButton1.BorderColor = System.Drawing.Color.White;
-            this.mnButton1.BorderRadius = 40;
-            this.mnButton1.BorderSize = 0;
-            this.mnButton1.FlatAppearance.BorderSize = 0;
-            this.mnButton1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.mnButton1.ForeColor = System.Drawing.Color.Green;
-            this.mnButton1.Location = new System.Drawing.Point(272, 199);
-            this.mnButton1.Name = "mnButton1";
-            this.mnButton1.Size = new System.Drawing.Size(122, 56);
-            this.mnButton1.TabIndex = 1;
-            this.mnButton1.Text = "Borrar";
-            this.mnButton1.UseVisualStyleBackColor = false;
-            this.mnButton1.Click += new System.EventHandler(this.mnButton1_Click);
+            this.btnBuscar.Click += new System.EventHandler(this.btnBuscar_Click);
             // 
             // btnEditar
             // 
@@ -213,7 +195,6 @@
         private controles.MNButton btnBuscar;
         private controles.MNButton btnEditar;
         private System.Windows.Forms.DataGridView dgvInventario;
-        private controles.MNButton mnButton1;
         private System.Windows.Forms.DataGridViewImageColumn Editar;
     }
 }

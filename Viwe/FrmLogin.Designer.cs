@@ -103,7 +103,7 @@
             this.btnIngresar.Location = new System.Drawing.Point(144, 254);
             this.btnIngresar.Name = "btnIngresar";
             this.btnIngresar.Size = new System.Drawing.Size(150, 40);
-            this.btnIngresar.TabIndex = 2;
+            this.btnIngresar.TabIndex = 3;
             this.btnIngresar.Text = "ingresar";
             this.btnIngresar.UseVisualStyleBackColor = false;
             this.btnIngresar.Click += new System.EventHandler(this.btnIngresar_Click);

@@ -39,6 +39,63 @@ namespace LogicaNegocio
             Ejecutar(ref objUsuario);
         }
 
+        public void CrearUsurios(ref ClsUsuario objUsuario)
+        {
+            ObjDataBase = new ClsDataBase()
+            {
+                TableName = "Usuario",
+                SPName = "[dbo].[SP_CrearUsuario]",
+                Scaler = true,
+            };
+            ObjDataBase.DataTable.Rows.Add(@"@Nombre", "15", objUsuario.Nombre);
+            ObjDataBase.DataTable.Rows.Add(@"@UserU", "15", objUsuario.User);
+            ObjDataBase.DataTable.Rows.Add(@"@pass", "15", objUsuario.Password);
+            ObjDataBase.DataTable.Rows.Add(@"@Email", "15", objUsuario.Email);
+            ObjDataBase.DataTable.Rows.Add(@"@TipoU", "15", objUsuario.TipoUsuario);
+            Ejecutar(ref objUsuario);
+        }
+
+        public void BorrarUsuarios(ref ClsUsuario objUsuario)
+        {
+            ObjDataBase = new ClsDataBase()
+            {
+                TableName = "Usuario",
+                SPName = "[dbo].[SP_BorrarUsuario]",
+                Scaler = true,
+            };
+            ObjDataBase.DataTable.Rows.Add(@"@Nombre", "15", objUsuario.Nombre);
+            ObjDataBase.DataTable.Rows.Add(@"@UserU", "15", objUsuario.User);
+            Ejecutar(ref objUsuario);
+        }
+
+        public void BuscarUsuario(ref ClsUsuario objUsuario)
+        {
+            ObjDataBase = new ClsDataBase()
+            {
+                TableName = "Usuario",
+                SPName = "[dbo].[SP_ReadUsuario]",
+                Scaler = false,
+            };
+            ObjDataBase.DataTable.Rows.Add(@"@Nombre", "15", objUsuario.Nombre);
+            Ejecutar(ref objUsuario);
+        }
+
+        public void editarUsuario(ref ClsUsuario objUsuario)
+        {
+            ObjDataBase = new ClsDataBase()
+            {
+                TableName = "Usuario",
+                SPName = "[dbo].[SP_UpdateUsuario]",
+                Scaler = true,
+            };
+            ObjDataBase.DataTable.Rows.Add(@"@id", "4", objUsuario.IdUsuario);
+            ObjDataBase.DataTable.Rows.Add(@"@Nombre", "15", objUsuario.Nombre);
+            ObjDataBase.DataTable.Rows.Add(@"@UserU", "15", objUsuario.User);
+            ObjDataBase.DataTable.Rows.Add(@"@pass", "15", objUsuario.Password);
+            ObjDataBase.DataTable.Rows.Add(@"@Email", "15", objUsuario.Email);
+            ObjDataBase.DataTable.Rows.Add(@"@TipoU", "15", objUsuario.TipoUsuario);
+            Ejecutar(ref objUsuario);
+        }
 
         private void Ejecutar(ref ClsUsuario objUsuario)
         {
@@ -73,6 +130,7 @@ namespace LogicaNegocio
                 objUsuario.MensajeError = ObjDataBase.ErrorMgs;
             }
         }
+
         #endregion
     }
 }

@@ -30,9 +30,10 @@
         {
             this.mnCard1 = new Viwe.controles.MNCard();
             this.txtNombre = new Viwe.controles.MNTextBox();
-            this.btnBuscar = new Viwe.controles.MNButton();
+            this.btnPagar = new Viwe.controles.MNButton();
             this.btnEditar = new Viwe.controles.MNButton();
             this.dgvInventario = new System.Windows.Forms.DataGridView();
+            this.Editar = new System.Windows.Forms.DataGridViewImageColumn();
             this.mnCard1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvInventario)).BeginInit();
             this.SuspendLayout();
@@ -44,7 +45,7 @@
             this.mnCard1.BorderRadius = 40;
             this.mnCard1.BorderSize = 0;
             this.mnCard1.Controls.Add(this.txtNombre);
-            this.mnCard1.Controls.Add(this.btnBuscar);
+            this.mnCard1.Controls.Add(this.btnPagar);
             this.mnCard1.Controls.Add(this.btnEditar);
             this.mnCard1.Controls.Add(this.dgvInventario);
             this.mnCard1.ForeColor = System.Drawing.Color.DarkSlateBlue;
@@ -72,24 +73,24 @@
             this.txtNombre.PlaceholderText = "Numero de factura";
             this.txtNombre.Size = new System.Drawing.Size(236, 41);
             this.txtNombre.TabIndex = 2;
-            this.txtNombre.Texts = "";
+            this.txtNombre.Texts = "Numero de factura";
             this.txtNombre.UnderlinedStyle = false;
             // 
-            // btnBuscar
+            // btnPagar
             // 
-            this.btnBuscar.BackColor = System.Drawing.Color.Gold;
-            this.btnBuscar.BorderColor = System.Drawing.Color.White;
-            this.btnBuscar.BorderRadius = 40;
-            this.btnBuscar.BorderSize = 0;
-            this.btnBuscar.FlatAppearance.BorderSize = 0;
-            this.btnBuscar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnBuscar.ForeColor = System.Drawing.Color.Green;
-            this.btnBuscar.Location = new System.Drawing.Point(264, 199);
-            this.btnBuscar.Name = "btnBuscar";
-            this.btnBuscar.Size = new System.Drawing.Size(127, 56);
-            this.btnBuscar.TabIndex = 1;
-            this.btnBuscar.Text = "Buscar";
-            this.btnBuscar.UseVisualStyleBackColor = false;
+            this.btnPagar.BackColor = System.Drawing.Color.Gold;
+            this.btnPagar.BorderColor = System.Drawing.Color.White;
+            this.btnPagar.BorderRadius = 40;
+            this.btnPagar.BorderSize = 0;
+            this.btnPagar.FlatAppearance.BorderSize = 0;
+            this.btnPagar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPagar.ForeColor = System.Drawing.Color.Green;
+            this.btnPagar.Location = new System.Drawing.Point(264, 199);
+            this.btnPagar.Name = "btnPagar";
+            this.btnPagar.Size = new System.Drawing.Size(127, 56);
+            this.btnPagar.TabIndex = 1;
+            this.btnPagar.Text = "Pagar";
+            this.btnPagar.UseVisualStyleBackColor = false;
             // 
             // btnEditar
             // 
@@ -110,10 +111,17 @@
             // dgvInventario
             // 
             this.dgvInventario.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvInventario.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.Editar});
             this.dgvInventario.Location = new System.Drawing.Point(13, 43);
             this.dgvInventario.Name = "dgvInventario";
             this.dgvInventario.Size = new System.Drawing.Size(706, 150);
             this.dgvInventario.TabIndex = 0;
+            // 
+            // Editar
+            // 
+            this.Editar.HeaderText = "Editar";
+            this.Editar.Name = "Editar";
             // 
             // frmComprasAdmin
             // 
@@ -134,8 +142,9 @@
 
         private controles.MNCard mnCard1;
         private controles.MNTextBox txtNombre;
-        private controles.MNButton btnBuscar;
+        private controles.MNButton btnPagar;
         private controles.MNButton btnEditar;
         private System.Windows.Forms.DataGridView dgvInventario;
+        private System.Windows.Forms.DataGridViewImageColumn Editar;
     }
 }

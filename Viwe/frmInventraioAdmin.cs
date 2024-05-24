@@ -25,7 +25,7 @@ namespace Viwe
         private void mostrarLista()
         {
             inventarioLn.IndexInventario(ref inventario);
-            if(inventario.MensajeError  != null)
+            if(inventario.MensajeError  == null)
             {
                 this.dgvInventario.DataSource = inventario.DtResultado;
             }
@@ -81,24 +81,34 @@ namespace Viwe
             }
         }
 
-        private void mnButton1_Click(object sender, EventArgs e)
+        private void btnBorrar_Click(object sender, EventArgs e)
         {
             inventario = new ClsInventario()
             {
-                NombreP = txtNombre.Texts,
-                Cantidad = int.Parse(txtCantidad.Text),
-                Descripcion = txtDescripcion.Text
+                NombreP = txtCantidad.Texts,
+                Cantidad = int.Parse(txtCantidad.Texts),
+                Descripcion = txtDescripcion.Texts
             };
             inventarioLn.BorrarInventario(ref inventario);
+            inventarioLn.EditarInventario(ref inventario);
             if (inventario.MensajeError == null)
             {
-                MessageBox.Show("El medico: " + inventario.NombreP + " fue eliminado con éxito");
+                MessageBox.Show("El Inventario se a Borrado");
                 mostrarLista();
             }
             else
             {
-                MessageBox.Show(inventario.MensajeError, "El medico no se eliminó", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(inventario.MensajeError, "El producto no se eliminó", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void btnBuscar_Click(object sender, EventArgs e)
+        {
+            inventario = new ClsInventario()
+            {
+                NombreP = txtNombre.Texts
+            };
+            inventarioLn.BuscarInventario(ref inventario);
         }
     }
 }
