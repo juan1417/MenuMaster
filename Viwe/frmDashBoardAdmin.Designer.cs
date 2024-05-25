@@ -1,6 +1,6 @@
 ﻿namespace Viwe
 {
-    partial class frmDashBordAdmin
+    partial class frmDashBoardAdmin
     {
         /// <summary>
         /// Required designer variable.
@@ -144,14 +144,14 @@
             this.panelPrincipal.Size = new System.Drawing.Size(816, 489);
             this.panelPrincipal.TabIndex = 1;
             // 
-            // frmDashBordAdmin
+            // frmDashBoardAdmin
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1016, 489);
             this.Controls.Add(this.panelPrincipal);
             this.Controls.Add(this.panel1);
-            this.Name = "frmDashBordAdmin";
+            this.Name = "frmDashBoardAdmin";
             this.Text = " ";
             this.panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();

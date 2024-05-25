@@ -16,7 +16,7 @@ namespace Viwe
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmDashBoardMesero());
+            Application.Run(new frmDashBoardAdmin());
         }
     }
 }

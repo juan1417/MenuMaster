@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace Viwe
 {
-    public partial class frmDashBordAdmin : Form
+    public partial class frmDashBoardAdmin : Form
     {
-        public frmDashBordAdmin()
+        public frmDashBoardAdmin()
         {
             InitializeComponent();
             this.MinimumSize = new System.Drawing.Size(1032, 528);

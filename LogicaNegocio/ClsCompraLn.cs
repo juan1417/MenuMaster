@@ -11,31 +11,43 @@ namespace LogicaNegocio
 {
     public class ClsCompraLn
     {
-        ClsDataBase ObjDataBase = null;
+        private ClsDataBase ObjDataBase = null;
 
-        private void Ejecutar(ref ClsUsuario objUsuario)
+        public void Compras(ref ClsCompra objCompra)
+        {
+            ObjDataBase = new ClsDataBase()
+            {
+                TableName = "IndexCompras",
+                SPName = "[dbo].[SP_IndexCompras]",
+                Scaler = false
+            };
+            Ejecutar(ref objCompra);
+        }
+
+
+
+        private void Ejecutar(ref ClsCompra objCompra)
         {
             ObjDataBase.CRUD(ref ObjDataBase);
             if (ObjDataBase.ErrorMgs == null) //Si es null no hay error
             {
                 if (ObjDataBase.Scaler)
                 {
-                    objUsuario.ValorScalar = ObjDataBase.ScalerValue; //Tipo valor escalar
+                    objCompra.ValorScalar = ObjDataBase.ScalerValue; //Tipo valor escalar
                 }
                 else
                 {
-                    objUsuario.DtResultado = ObjDataBase.DataSet.Tables[0];
+                    objCompra.DtResultado = ObjDataBase.DataSet.Tables[0];
                     //Validar si la tabla tiene un solo registro
-                    if (objUsuario.DtResultado.Rows.Count == 1)
+                    if (objCompra.DtResultado.Rows.Count == 1)
                     {
-                        foreach (DataRow item in objUsuario.DtResultado.Rows)
+                        foreach (DataRow item in objCompra.DtResultado.Rows)
                         {
 
-                            objUsuario.Nombre = item["NombreU"].ToString();
-                            objUsuario.User = item["UserU"].ToString();
-                            objUsuario.Password = item["Pass"].ToString();
-                            objUsuario.Email = item["Email"].ToString();
-                            objUsuario.TipoUsuario = item["TipoU"].ToString();
+                            objCompra.CodigoF = item["CodigoF"].ToString();
+                            objCompra.Estado = item["Estado"].ToString();
+                            objCompra.Total = int.Parse(item["Total"].ToString());
+                            objCompra.Fecha = item["Fecha"].ToString();
 
                         }
                     }
@@ -43,7 +55,7 @@ namespace LogicaNegocio
             }
             else
             {
-                objUsuario.MensajeError = ObjDataBase.ErrorMgs;
+                objCompra.MensajeError = ObjDataBase.ErrorMgs;
             }
         }
 

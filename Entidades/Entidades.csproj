@@ -44,6 +44,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ClsCompra.cs" />
     <Compile Include="Clsfactura.cs" />
     <Compile Include="ClsFaturaDetallada.cs" />
     <Compile Include="ClsHistorialCompras.cs" />

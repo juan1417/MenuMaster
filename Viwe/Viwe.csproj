@@ -243,11 +243,11 @@
     <Compile Include="frmDashBoardMesero.Designer.cs">
       <DependentUpon>frmDashBoardMesero.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmDashBordAdmin.cs">
+    <Compile Include="frmDashBoardAdmin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmDashBordAdmin.Designer.cs">
-      <DependentUpon>frmDashBordAdmin.cs</DependentUpon>
+    <Compile Include="frmDashBoardAdmin.Designer.cs">
+      <DependentUpon>frmDashBoardAdmin.cs</DependentUpon>
     </Compile>
     <Compile Include="frmFacturaMesero.cs">
       <SubType>Form</SubType>
@@ -317,8 +317,8 @@
     <EmbeddedResource Include="frmDashBoardMesero.resx">
       <DependentUpon>frmDashBoardMesero.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmDashBordAdmin.resx">
-      <DependentUpon>frmDashBordAdmin.cs</DependentUpon>
+    <EmbeddedResource Include="frmDashBoardAdmin.resx">
+      <DependentUpon>frmDashBoardAdmin.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmFacturaMesero.resx">
       <DependentUpon>frmFacturaMesero.cs</DependentUpon>
