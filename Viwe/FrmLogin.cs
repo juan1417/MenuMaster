@@ -57,7 +57,7 @@ namespace Viwe
             userLn.ValidarUsuario(ref user);
             frmDashBoardChef frmChef = null;
             frmDashBoardMesero frmMesero = null;
-            frmDashBordAdmin frmAdmin = null;
+            frmDashBoardAdmin frmAdmin = null;
             if (user.MensajeError == null)
             {
                 if (user.DtResultado.Rows.Count > 0)
@@ -65,7 +65,7 @@ namespace Viwe
                     switch (user.TipoUsuario)
                     {
                         case "admin":
-                            frmAdmin = new frmDashBordAdmin();
+                            frmAdmin = new frmDashBoardAdmin();
                             frmAdmin.Show();
                             this.Hide();
                             break;
