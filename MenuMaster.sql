@@ -76,7 +76,7 @@ select * from Usuarios
 
 -- usuarios
 go
-alter procedure SP_IndexUsuario
+create procedure SP_IndexUsuario
 as
 begin
 	select * from Usuarios
@@ -110,7 +110,7 @@ begin
 end
 
 go
-alter procedure SP_BorrarUsuario
+create procedure SP_BorrarUsuario
 @Nombre varchar(100),
 @UserU varchar(23)
 as
@@ -128,9 +128,18 @@ begin
 	select * from Usuarios
 	where NombreU = @Nombre
 end
+go
+create procedure SP_FindUser
+@User varchar(23)
+as
+begin	
+	select * from Usuarios where UserU = @User
+end
+
+
 
 go 
-alter procedure SP_UpdateUsuario
+create procedure SP_UpdateUsuario
 	@id int,
 	@Nombre varchar(100),
 	@UserU varchar(23),

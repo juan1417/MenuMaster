@@ -1,11 +1,6 @@
-﻿using Entidades;
-using ClsAccesoDatos;
-using System;
-using System.Collections.Generic;
+﻿using ClsAccesoDatos;
+using Entidades;
 using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace LogicaNegocio
 {
@@ -24,7 +19,29 @@ namespace LogicaNegocio
             Ejecutar(ref objCompra);
         }
 
+        public void LeerCompra(ref ClsCompra objCompra)
+        {
+            ObjDataBase = new ClsDataBase()
+            {
+                TableName = "ReadCompras",
+                SPName = "[dbo].[SP_ReadCompras]",
+                Scaler = false
+            };
+            ObjDataBase.DataTable.Rows.Add("@Codigo", "15", objCompra.CodigoF);
+            Ejecutar(ref objCompra);
+        }
 
+        public void PagarCompra(ref ClsCompra objCompra)
+        {
+            ObjDataBase = new ClsDataBase()
+            {
+                TableName = "PagarCompras",
+                SPName = "[dbo].[SP_PagarCompras]",
+                Scaler = false
+            };
+            ObjDataBase.DataTable.Rows.Add("@Codigo", "15", objCompra.CodigoF);
+            Ejecutar(ref objCompra);
+        }
 
         private void Ejecutar(ref ClsCompra objCompra)
         {
@@ -43,12 +60,10 @@ namespace LogicaNegocio
                     {
                         foreach (DataRow item in objCompra.DtResultado.Rows)
                         {
-
                             objCompra.CodigoF = item["CodigoF"].ToString();
                             objCompra.Estado = item["Estado"].ToString();
                             objCompra.Total = int.Parse(item["Total"].ToString());
                             objCompra.Fecha = item["Fecha"].ToString();
-
                         }
                     }
                 }
@@ -58,6 +73,5 @@ namespace LogicaNegocio
                 objCompra.MensajeError = ObjDataBase.ErrorMgs;
             }
         }
-
     }
 }

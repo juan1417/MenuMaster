@@ -26,8 +26,8 @@ namespace AccesoDatos.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=Juan\\MSSQLSERVER01;Initial Catalog=DBMenuMaster;Integrated Security=T" +
-            "rue;TrustServerCertificate=True")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=DBMenuMaster;Integrated Securi" +
+            "ty=True;TrustServerCertificate=True")]
         public string StrConn {
             get {
                 return ((string)(this["StrConn"]));

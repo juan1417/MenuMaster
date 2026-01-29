@@ -1,18 +1,13 @@
 ﻿using ClsAccesoDatos;
 using Entidades;
-using System;
-using System.Collections.Generic;
 using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace LogicaNegocio
 {
     public class ClsUsuariosLn
     {
         #region Variables Privadas
-        private ClsDataBase ObjDataBase =  null;
+        private ClsDataBase ObjDataBase = null;
         #endregion
 
         #region Metodos
@@ -26,10 +21,22 @@ namespace LogicaNegocio
             };
             Ejecutar(ref objUsuario);
         }
+        public void Buscar(ref ClsUsuario objUsuario)
+        {
+            ObjDataBase = new ClsDataBase()
+            {
+                TableName = "Usuario",
+                SPName = "[dbo].[SP_FindUser]",
+                Scaler = false,
+            };
+            ObjDataBase.DataTable.Rows.Add(@"@User", "15", objUsuario.User);
+            Ejecutar(ref objUsuario);
+        }
 
         public void ValidarUsuario(ref ClsUsuario objUsuario)
         {
-            ObjDataBase = new ClsDataBase(){
+            ObjDataBase = new ClsDataBase()
+            {
                 TableName = "Usuario",
                 SPName = "[dbo].[SP_ValidarUsuario]",
                 Scaler = false,
@@ -114,7 +121,7 @@ namespace LogicaNegocio
                     {
                         foreach (DataRow item in objUsuario.DtResultado.Rows)
                         {
-                            
+
                             objUsuario.Nombre = item["NombreU"].ToString();
                             objUsuario.User = item["UserU"].ToString();
                             objUsuario.Password = item["Pass"].ToString();
