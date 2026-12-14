@@ -6,13 +6,13 @@ namespace Domain.Entities
 {
     public class Inventary
     {
-        Guid id;
-        string name;
-        string description;
-        string unitMeasure;
-        decimal stock;
-        decimal MminStock;
-        bool isActivate;
-        TimeSpan updatedAt;
+        public Guid Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public string Description { get; set; } = string.Empty;
+        public string UnitMeasure { get; set; } = string.Empty;
+        public decimal Stock { get; set; }
+        public decimal MminStock { get; set; }
+        public bool IsActivate { get; set; }
+        public TimeSpan UpdatedAt { get; set; }
     }
 }

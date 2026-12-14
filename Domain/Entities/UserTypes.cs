@@ -6,7 +6,7 @@ namespace Domain.Entities
 {
     public class UserTypes
     {
-        Guid id;
-        string name;
+        public Guid Id { get; set; }
+        public string Name { get; set; } = string.Empty;
     }
 }

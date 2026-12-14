@@ -6,10 +6,10 @@ namespace Domain.Entities
 {
     public class Orders
     {
-        Guid id;
-        Guid? tableID;
-        Guid? waiterID;
-        string status;
-        TimeSpan TimeSpan;
+        public Guid Id { get; set; }
+        public Guid? TableID { get; set; }
+        public Guid? WaiterID { get; set; }
+        public string Status { get; set; } = string.Empty;
+        public TimeSpan TimeSpan { get; set; }
     }
 }

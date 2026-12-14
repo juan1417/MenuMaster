@@ -6,13 +6,12 @@ namespace Domain.Entities
 {
     public class Menu
     {
-        Guid id;
-        Guid? menuTypeId;
-        string name;
-        string? img;
-        string description;
-        decimal price;
-        bool isAvaliable;
-
+        public Guid Id { get; set; }
+        public Guid? MenuTypeId { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public string? Img { get; set; }
+        public string Description { get; set; } = string.Empty;
+        public decimal Price { get; set; }
+        public bool IsAvaliable { get; set; }
     }
 }
