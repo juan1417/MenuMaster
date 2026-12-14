@@ -6,9 +6,9 @@ namespace Domain.Entities
 {
     public class MenuIngredients
     {
-        Guid id;
-        Guid? menuId;
-        Guid? inventaryId;
-        decimal quantityRequired;
+        public Guid Id { get; set; }
+        public Guid? MenuId { get; set; }
+        public Guid? InventaryId { get; set; }
+        public decimal QuantityRequired { get; set; }
     }
 }

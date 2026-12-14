@@ -6,11 +6,11 @@ namespace Domain.Entities
 {
     public class BillDetails
     {
-        Guid id;
-        Guid? billId;
-        Guid? menuId;
-        int quantity;
-        decimal unitPrice;
-        decimal lineTotal;
+        public Guid Id { get; set; }
+        public Guid? BillId { get; set; }
+        public Guid? MenuId { get; set; }
+        public int Quantity { get; set; }
+        public decimal UnitPrice { get; set; }
+        public decimal LineTotal { get; set; }
     }
 }

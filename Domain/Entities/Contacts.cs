@@ -6,10 +6,9 @@ namespace Domain.Entities
 {
     public class Contacts
     {
-        Guid id;
-        string email;
-        string phone;
-        string address;
-
+        public Guid Id { get; set; }
+        public string Email { get; set; } = string.Empty;
+        public string Phone { get; set; } = string.Empty;
+        public string Address { get; set; } = string.Empty;
     }
 }

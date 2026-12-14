@@ -6,15 +6,14 @@ namespace Domain.Entities
 {
     public class Users
     {
-        Guid id;
-        Guid userTypeId;
-        Guid contactId;
-        string name;
-        string img;
-        string userName;
-        string passwordHash;
-        bool isActive;
-        TimeSpan createdAt;
-
+        public Guid Id { get; set; }
+        public Guid UserTypeId { get; set; }
+        public Guid ContactId { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public string Img { get; set; } = string.Empty;
+        public string UserName { get; set; } = string.Empty;
+        public string PasswordHash { get; set; } = string.Empty;
+        public bool IsActive { get; set; }
+        public TimeSpan CreatedAt { get; set; }
     }
 }
