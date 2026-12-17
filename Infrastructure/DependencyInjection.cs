@@ -17,16 +17,22 @@ public static class DependencyInjection
     {
         ArgumentNullException.ThrowIfNull(services);
 
-        services.AddDbContext<MenuMasterDbContext>(options =>
-        {
-            if (string.IsNullOrWhiteSpace(connectionString))
-            {
-                throw new InvalidOperationException(
-                    "Configure the PostgreSQL connection string 'MenuMaster' or set MENUMASTER_POSTGRES.");
-            }
+        var environmentConnectionString = Environment.GetEnvironmentVariable("MENUMASTER_POSTGRES");
+        var configuredConnectionString = string.IsNullOrWhiteSpace(connectionString)
+            ? environmentConnectionString
+            : connectionString;
+        var resolvedConnectionString = string.IsNullOrWhiteSpace(configuredConnectionString)
+            ? Properties.Settings1.Default.ConnStr
+            : configuredConnectionString;
 
-            options.UseNpgsql(connectionString);
-        });
+        if (string.IsNullOrWhiteSpace(resolvedConnectionString))
+        {
+            throw new InvalidOperationException(
+                "Set ConnectionStrings:MenuMaster, MENUMASTER_POSTGRES, or Infrastructure.Settings1.ConnStr.");
+        }
+
+        services.AddDbContext<MenuMasterDbContext>(options =>
+            options.UseNpgsql(resolvedConnectionString));
 
         services.AddScoped<IPasswordHasher<Domain.Entities.Users>, PasswordHasher<Domain.Entities.Users>>();
         services.AddScoped<IUser, UserRepository>();

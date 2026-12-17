@@ -1,17 +1,11 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 
-namespace Maui
-{
-    public partial class App : Microsoft.Maui.Controls.Application
-    {
-        public App()
-        {
-            InitializeComponent();
-        }
+namespace Maui;
 
-        protected override Window CreateWindow(IActivationState? activationState)
-        {
-            return new Window(new AppShell());
-        }
+public partial class App(IServiceProvider services) : Microsoft.Maui.Controls.Application
+{
+    protected override Window CreateWindow(IActivationState? activationState)
+    {
+        return new Window(services.GetRequiredService<MainPage>());
     }
 }
