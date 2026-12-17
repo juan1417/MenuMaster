@@ -1,3 +1,4 @@
+using Infrastructure;
 using Microsoft.Extensions.Logging;
 
 namespace Maui
@@ -14,6 +15,10 @@ namespace Maui
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
+
+            var connectionString = builder.Configuration["ConnectionStrings:MenuMaster"]
+                ?? Environment.GetEnvironmentVariable("MENUMASTER_POSTGRES");
+            builder.Services.AddMenuMasterInfrastructure(connectionString);
 
 #if DEBUG
     		builder.Logging.AddDebug();

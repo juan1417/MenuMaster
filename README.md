@@ -12,7 +12,7 @@ El sistema centraliza la administracion de:
 - Pedidos de clientes.
 - Compras/facturas y estado de pago.
 
-El proyecto sigue una arquitectura por capas (Entidades, Logica de Negocio, Acceso a Datos y Vista), utilizando SQL Server y procedimientos almacenados para toda la comunicacion con la base de datos.
+El proyecto sigue una arquitectura por capas (Entidades, Logica de Negocio, Acceso a Datos y Vista), con persistencia basada en las entidades de dominio actuales.
 
 ## Que hace el proyecto
 
@@ -126,31 +126,21 @@ Aplicacion WinForms con MaterialSkin:
 
 ## Base de datos
 
-El script principal esta en `MenuMaster.sql` e incluye:
+`MenuMaster.sql` contiene el esquema PostgreSQL para las entidades actuales. Crea primero la base de datos y ejecuta el script conectado a ella. Incluye tablas, indices, procedimientos de escritura, funciones de lectura y vistas de consulta.
 
-- Creacion de la base de datos `DBMenuMaster`.
-- Tablas:
-	- `InventarioProductos`
-	- `Menus`
-	- `Pedidos`
-	- `Usuarios`
-	- `Facturas`
-	- `FacturasDetalladas`
-	- `HistorialCompras`
-- Procedimientos almacenados para los modulos de usuarios, menus, pedidos, inventario y compras.
-- Registros iniciales de ejemplo.
+El esquema incluye `UserTypes`, `Contacts`, `Users`, `Tables`, `MenuTypes`, `Inventary`, `Menu`, `MenuIngredients`, `Orders`, `OrderDetails`, `Bills` y `BillDetails`, con sus claves foraneas. Los identificadores `Guid` se representan como `uuid`, los valores `TimeSpan` como `interval` y los valores `decimal` como `numeric`.
 
-La cadena de conexion por defecto usa LocalDB:
+Los repositorios llaman los procedimientos de escritura con parametros de EF Core (`ExecuteSqlInterpolated`) y consultan funciones/vistas con parametros (`FromSqlInterpolated`); no concatenan valores del usuario dentro del SQL. Los procedimientos cubren usuarios, menus, inventario, mesas, pedidos y facturas/detalles. Las funciones `fn_get_*` realizan las consultas de lectura. Las vistas `vw_invoices` y `vw_payments` exponen facturas con sus lineas y pagos; `vw_invoices` se consulta desde el repositorio de facturas.
 
-`Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=DBMenuMaster;Integrated Security=True;TrustServerCertificate=True`
+Los triggers generan UUID cuando el `Id` se omite, calculan el total de cada detalle de factura y recalculan subtotal/total de la factura al insertar, modificar o eliminar detalles. La infraestructura valida contrasenas con `PasswordHasher` de ASP.NET Core: el inicio de sesion recibe la contrasena en texto y compara el hash almacenado; al crear usuarios, `PasswordHash` debe contener un hash generado con el mismo `IPasswordHasher<Users>`.
+
+La infraestructura obtiene la conexion de `ConnectionStrings:MenuMaster` en la configuracion o de la variable de entorno `MENUMASTER_POSTGRES`. Configura una de ellas antes de resolver un servicio que acceda a la base de datos.
 
 ## Tecnologias usadas
 
-- C# (.NET Framework 4.7.2)
-- Windows Forms
-- SQL Server / SQL Server LocalDB
-- ADO.NET (`SqlConnection`, `SqlCommand`, `SqlDataAdapter`)
-- MaterialSkin 2.3.1
+- C# y .NET 10 para Domain, Application e Infrastructure
+- .NET MAUI sobre .NET 11 para la aplicacion
+- PostgreSQL con Entity Framework Core y Npgsql
 
 ## Estructura general de carpetas
 
@@ -164,9 +154,9 @@ La cadena de conexion por defecto usa LocalDB:
 ## Como ejecutar el proyecto
 
 1. Abrir `MenuMaster.sln` en Visual Studio (Windows).
-2. Ejecutar `MenuMaster.sql` en SQL Server para crear base de datos, tablas y procedimientos.
-3. Verificar la cadena de conexion en `AccesoDatos/app.config`.
-4. Restaurar paquetes NuGet (MaterialSkin).
+2. Crear una base de datos PostgreSQL y ejecutar `MenuMaster.sql` conectado a ella.
+3. Configurar la cadena de conexion de PostgreSQL para la aplicacion.
+4. Restaurar los paquetes NuGet del proyecto.
 5. Establecer el proyecto de presentacion (`View`) como proyecto de inicio.
 6. Compilar y ejecutar en modo Debug o Release.
 
