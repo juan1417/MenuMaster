@@ -1,0 +1,13 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="Infrastructure" GeneratedClassName="Settings1">
+  <Profiles />
+  <Settings>
+    <Setting Name="ConnStr" Type="(Connection string)" Scope="Application">
+      <DesignTimeValue Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
+&lt;SerializableConnectionString xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+  &lt;ConnectionString&gt;postgresql://menu_masterDB_owner:npg_bSFgwc2qduv9@ep-lucky-heart-bdxbr8jw-pooler.c-8.us-east-2.aws.neon.tech/menu_masterDB?sslmode=require&amp;amp;channel_binding=require&lt;/ConnectionString&gt;
+&lt;/SerializableConnectionString&gt;</DesignTimeValue>
+      <Value Profile="(Default)">postgresql://menu_masterDB_owner:npg_bSFgwc2qduv9@ep-lucky-heart-bdxbr8jw-pooler.c-8.us-east-2.aws.neon.tech/menu_masterDB?sslmode=require&amp;channel_binding=require</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

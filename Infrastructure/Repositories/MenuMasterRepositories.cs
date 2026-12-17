@@ -237,6 +237,24 @@ public sealed class BillRepository(MenuMasterDbContext dbContext) : IBill
             };
     }
 
+    public async Task<IReadOnlyList<Bills>> getPayments(CancellationToken ct = default)
+    {
+        var payments = await dbContext.Payments
+            .FromSqlInterpolated($"SELECT * FROM vw_payments")
+            .OrderByDescending(payment => payment.PaidAt)
+            .ToListAsync(ct);
+
+        return payments.Select(payment => new Bills
+        {
+            Id = payment.BillId,
+            OrderIde = payment.OrderId,
+            CashierId = payment.CashierId,
+            Total = payment.Amount,
+            PaymentMethod = payment.PaymentMethod,
+            PaidAt = payment.PaidAt
+        }).ToArray();
+    }
+
     public void generateBill(Bills bills, BillDetails details)
     {
         ArgumentNullException.ThrowIfNull(bills);

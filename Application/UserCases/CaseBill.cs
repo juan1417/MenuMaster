@@ -20,6 +20,12 @@ namespace Application.UserCases
             return bill is null ? null : ToDto(bill);
         }
 
+        public async Task<IReadOnlyList<BillDto>> GetPaymentsAsync(CancellationToken ct = default)
+        {
+            var payments = await _repositoryBill.getPayments(ct);
+            return payments.Select(ToDto).ToArray();
+        }
+
         public void GenerateBill(BillDto bill, BillDetailsDto details)
         {
             ArgumentNullException.ThrowIfNull(bill);

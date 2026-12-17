@@ -2,7 +2,7 @@
 
 ## Descripcion general
 
-MenuMaster es una aplicacion de escritorio desarrollada en C# con Windows Forms para gestionar la operacion basica de un restaurante o negocio de comida.
+MenuMaster es una aplicacion multiplataforma desarrollada con .NET MAUI para gestionar la operacion basica de un restaurante o negocio de comida.
 
 El sistema centraliza la administracion de:
 
@@ -12,7 +12,13 @@ El sistema centraliza la administracion de:
 - Pedidos de clientes.
 - Compras/facturas y estado de pago.
 
-El proyecto sigue una arquitectura por capas (Entidades, Logica de Negocio, Acceso a Datos y Vista), con persistencia basada en las entidades de dominio actuales.
+El proyecto sigue una arquitectura por capas con Domain, Application, Infrastructure y una interfaz MAUI organizada con MVVM (vista XAML enlazada a `MainPageViewModel`). La persistencia usa PostgreSQL y Entity Framework Core.
+
+## Interfaz
+
+La aplicacion MAUI incluye pestañas para inicio de sesion, personal, menu, inventario, pedidos, mesas y facturas/pagos. La vista `Maui/MainPage.xaml` se enlaza a `Maui/ViewModels/MainPageViewModel.cs`; los comandos de la vista invocan los casos de uso de Application y los repositorios de Infrastructure. Las pestañas de gestion se habilitan despues de iniciar sesion.
+
+La UI refleja las operaciones expuestas actualmente por los casos de uso: varias consultas devuelven un solo registro y, por eso, los formularios cargan el primer resultado disponible o permiten buscar por estado, nombre o UUID. Para crear usuarios se requieren UUID existentes de tipo y contacto.
 
 ## Que hace el proyecto
 
@@ -134,7 +140,7 @@ Los repositorios llaman los procedimientos de escritura con parametros de EF Cor
 
 Los triggers generan UUID cuando el `Id` se omite, calculan el total de cada detalle de factura y recalculan subtotal/total de la factura al insertar, modificar o eliminar detalles. La infraestructura valida contrasenas con `PasswordHasher` de ASP.NET Core: el inicio de sesion recibe la contrasena en texto y compara el hash almacenado; al crear usuarios, `PasswordHash` debe contener un hash generado con el mismo `IPasswordHasher<Users>`.
 
-La infraestructura obtiene la conexion de `ConnectionStrings:MenuMaster` en la configuracion o de la variable de entorno `MENUMASTER_POSTGRES`. Configura una de ellas antes de resolver un servicio que acceda a la base de datos.
+La infraestructura usa esta prioridad para la conexion: `ConnectionStrings:MenuMaster` de MAUI, variable de entorno `MENUMASTER_POSTGRES` y, como valor local de respaldo, `Infrastructure.Settings1.ConnStr` en `Infrastructure/App.config`. La cadena configurada debe ser una cadena de conexion compatible con Npgsql para tu base Neon. No publiques ni incluyas credenciales reales en el control de versiones; para distribuir la app, prefiere que la aplicacion cliente se conecte a una API y no directamente a Neon.
 
 ## Tecnologias usadas
 
@@ -144,10 +150,10 @@ La infraestructura obtiene la conexion de `ConnectionStrings:MenuMaster` en la c
 
 ## Estructura general de carpetas
 
-- `AccesoDatos/`: capa de persistencia y conexion SQL.
-- `Entidades/`: modelos de datos.
-- `LogicaNegocio/`: logica de negocio y llamadas a SP.
-- `View/` y `view/`: formularios y componentes de interfaz.
+- `Domain/`: entidades e interfaces de repositorio.
+- `Application/`: DTOs y casos de uso.
+- `Infrastructure/`: EF Core, Npgsql, repositorios y registro de dependencias.
+- `Maui/`: interfaz MAUI con XAML y ViewModels.
 - `MenuMaster.sql`: script de base de datos.
 - `MenuMaster.sln`: solucion principal.
 
@@ -157,7 +163,7 @@ La infraestructura obtiene la conexion de `ConnectionStrings:MenuMaster` en la c
 2. Crear una base de datos PostgreSQL y ejecutar `MenuMaster.sql` conectado a ella.
 3. Configurar la cadena de conexion de PostgreSQL para la aplicacion.
 4. Restaurar los paquetes NuGet del proyecto.
-5. Establecer el proyecto de presentacion (`View`) como proyecto de inicio.
+5. Establecer `Maui` como proyecto de inicio.
 6. Compilar y ejecutar en modo Debug o Release.
 
 ## Estado actual y pendientes

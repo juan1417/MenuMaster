@@ -1,4 +1,6 @@
 using Infrastructure;
+using Maui.ViewModels;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 namespace Maui
@@ -19,6 +21,8 @@ namespace Maui
             var connectionString = builder.Configuration["ConnectionStrings:MenuMaster"]
                 ?? Environment.GetEnvironmentVariable("MENUMASTER_POSTGRES");
             builder.Services.AddMenuMasterInfrastructure(connectionString);
+            builder.Services.AddTransient<MainPageViewModel>();
+            builder.Services.AddTransient<MainPage>();
 
 #if DEBUG
     		builder.Logging.AddDebug();
