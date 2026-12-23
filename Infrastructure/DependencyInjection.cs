@@ -21,15 +21,12 @@ public static class DependencyInjection
         var resolvedConnectionString = string.IsNullOrWhiteSpace(connectionString)
             ? environmentConnectionString
             : connectionString;
-
-        if (string.IsNullOrWhiteSpace(resolvedConnectionString))
-        {
-            throw new InvalidOperationException(
-                "Configure the MENUMASTER_POSTGRES environment variable or the ConnectionStrings:MenuMaster setting.");
-        }
+        var dbConnectionString = string.IsNullOrWhiteSpace(resolvedConnectionString)
+            ? "Host=localhost;Database=menumaster"
+            : resolvedConnectionString;
 
         services.AddDbContext<MenuMasterDbContext>(options =>
-            options.UseNpgsql(resolvedConnectionString));
+            options.UseNpgsql(dbConnectionString));
 
         services.AddScoped<IPasswordHasher<Domain.Entities.Users>, PasswordHasher<Domain.Entities.Users>>();
         services.AddScoped<IUser, UserRepository>();
