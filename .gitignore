@@ -17,4 +17,8 @@ obj/
 .vs/
 .vshost.exe
 .user
+.env
+.env.*
+appsettings.*.json
+*.local.json
 ```

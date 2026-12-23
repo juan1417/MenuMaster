@@ -18,17 +18,14 @@ public static class DependencyInjection
         ArgumentNullException.ThrowIfNull(services);
 
         var environmentConnectionString = Environment.GetEnvironmentVariable("MENUMASTER_POSTGRES");
-        var configuredConnectionString = string.IsNullOrWhiteSpace(connectionString)
+        var resolvedConnectionString = string.IsNullOrWhiteSpace(connectionString)
             ? environmentConnectionString
             : connectionString;
-        var resolvedConnectionString = string.IsNullOrWhiteSpace(configuredConnectionString)
-            ? Properties.Settings1.Default.ConnStr
-            : configuredConnectionString;
 
         if (string.IsNullOrWhiteSpace(resolvedConnectionString))
         {
             throw new InvalidOperationException(
-                "Set ConnectionStrings:MenuMaster, MENUMASTER_POSTGRES, or Infrastructure.Settings1.ConnStr.");
+                "Configure the MENUMASTER_POSTGRES environment variable or the ConnectionStrings:MenuMaster setting.");
         }
 
         services.AddDbContext<MenuMasterDbContext>(options =>
